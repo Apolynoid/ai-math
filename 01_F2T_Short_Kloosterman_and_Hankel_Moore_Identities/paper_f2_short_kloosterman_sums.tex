@@ -1,0 +1,672 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\textheight}{8.6in}
+\setlength{\topmargin}{-0.1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\degp}{\deg}
+
+\title[{Short Incomplete Kloosterman Sums over $\F_2[T]$}]{Short Incomplete Kloosterman Sums over $\F_2[T]$ down to the Quarter-Root Threshold and Characteristic-$2$ Structural Identities}
+
+\author{Research Monograph}
+\date{\today}
+\subjclass[2020]{Primary 11T23, 11L05; Secondary 11T55, 11A55, 94A55}
+\keywords{Incomplete Kloosterman sums, polynomial rings over $\F_2$, characteristic-$2$ Frobenius linearity, reciprocal sumsets, Hankel determinants, continued fractions, Moore discriminant}
+
+\begin{document}
+
+\begin{abstract}
+Let $\mathcal{A} = \F_2[T]$ be the univariate polynomial ring over the binary field, and for a nonconstant polynomial $M \in \mathcal{A}$ let $\psi_M(f) = (-1)^{\Res_\infty(f/M)}$ denote the canonical additive character on $\mathcal{A}/(M)$. We investigate short incomplete modular reciprocal (Kloosterman-type) sums
+\[
+S^{(m)}(M; a) = \sum_{\substack{x \in \cM_m \\ \gcd(x, M) = 1}} \psi_M\big(a\,\overline{x}_M\big), \qquad
+S_\mu^{(m)}(M; a) = \sum_{\substack{x \in \cM_m \\ \gcd(x, M) = 1}} \mu(x)\,\psi_M\big(a\,\overline{x}_M\big),
+\]
+over the degree-$m$ monic shell $\cM_m$ of cardinality $2^m$, where $\overline{x}_M$ denotes the modular inverse of $x$ modulo $M$ and $\mu$ is the polynomial M\"obius function. Whereas recent function-field advances on short and bilinear Kloosterman sums either require a sufficiently large base field $\F_q$ (Sawin--Shusterman, 2025), restrict to odd characteristic (Bagshaw, 2026), or incur sub-exponential $q^{o(m)}$ lattice losses that mask logarithmic savings (Bagshaw--Kerr, 2025), we exploit characteristic-$2$ Frobenius squaring $(c + x)^2 = c^2 + x^2$ to eliminate first-order cross-terms when clearing denominators in four-point reciprocal congruences. This yields an explicit, $2^{o(m)}$-free bound $E_{+,4}^{\bmod M}(\overline{Y'}) \le (6 + m_Y^4)|Y|^2$ on ultrametric sub-boxes up to $|Y| \le |M|^{1/3}$. Combining this energy estimate with a zero-remainder Selberg sieve on $\cM_m$ and characteristic-$2$ even-multiplicity cancellation of irreducible reciprocals, we prove unconditionally that $|S^{(m)}(M; a)|, |S_\mu^{(m)}(M; a)| \ll_{\varepsilon_0} (\frac{\log_2 m}{m}) 2^m$ uniformly for \emph{arbitrary} monic moduli $M$ (prime, composite, or non-squarefree) across the entire range $m \le \deg M \le (4 - \varepsilon_0)m$ ($|M|^{1/(4-\varepsilon_0)} \le 2^m \le |M|$). We further establish: (i) an affine-shift phase transition at $\deg w_0 - m \ge k$ driven by strict injectivity of top-bit quotient buckets; (ii) unconditional power saving up to $2^{\frac{29}{30}m}$ for prime-bilinear Type-II reciprocal sums on the half-degree critical shell $\deg M = 2m$; and (iii) three exact characteristic-$2$ algebraic identities characterizing the critical shell via consecutive $\F_2$-Hankel principal minors (equivalently, the final partial-quotient degree $\deg a_s((M \bmod x)/x) = 1$), via an $\F_{2^m}$ Galois--Moore discriminant trace formula on the irreducible shell $\cP_m$, and via a universal fixed-point-free derangement property of dual-field composite modular inversion.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Background and comparison with existing literature}
+Estimating incomplete Kloosterman sums $\sum_{1 \le x \le N,\, \gcd(x, q) = 1} f(x)\,e(a\overline{x}/q)$ in the short regime $N \le q^{1/2}$---below the Polya--Vinogradov completion threshold where Weil's Riemann Hypothesis bound for curves ceases to beat the trivial estimate $N$---is a classical theme in analytic number theory. Over the integers $\Z$, while power-saving bounds $O(N q^{-\delta})$ for $N \le q^{1/2}$ (such as Hooley's Hypotheses $R$ and $R^*$) remain open for prime moduli, nontrivial \emph{logarithmic} cancellation $o(N)$ has been known unconditionally since the pioneering work of Karatsuba~\cite{Karatsuba1995}. Building on additive combinatorics of reciprocal sets and multilinear amplification, Bourgain and Garaev~\cite{BourgainGaraev2014}, Korolev~\cite{Korolev2018,Korolev2022}, and Semenova~\cite{Semenova2022} established nontrivial bounds for short unweighted and multiplicatively weighted ($f \in \{1, \mu, \mu^2, \tau_r\}$) Kloosterman sums down to intervals as short as $N \ge \exp(c(\ln q)^{2/3}(\ln\ln q)^{4/3})$; at the self-dual square-root threshold $N \asymp q^{1/2}$ for prime $q$, these methods typically save a factor of order $(\ln\ln q)^2 / \sqrt{\ln q}$.
+
+In the function-field setting $\F_q[T]$ (with norm $|f| = q^{\deg f}$), three major lines of recent work have addressed short and bilinear Kloosterman sums, yet none yields nontrivial cancellation for single short incomplete Kloosterman sums over the fixed binary ring $\mathcal{A} = \F_2[T]$ ($q = 2$):
+\begin{enumerate}
+\item \emph{Large-$q$ sheaf cohomology:} Sawin and Shusterman~\cite{SawinShusterman2025} recently proved close-to-square-root cancellation (including a function-field version of Hooley's Hypothesis $R^*$) for short sums of trace functions to squarefree moduli in $\F_q[T]$. However, their bound loses a power of the modulus whose exponent scales like $\log_q(2r + c)$, and therefore requires the base field size $q$ to be sufficiently large; at $q = 2$ the estimate becomes trivial.
+\item \emph{Odd-characteristic bilinear sums:} Bagshaw~\cite{Bagshaw2024,Bagshaw2026} (building on~\cite{BagshawShparlinski2022}) established power-saving bounds for bilinear and M\"obius-weighted Kloosterman sums in $\F_q[T]$ and levels of distribution for irreducible polynomials beyond $1/2$, under the standing hypothesis that $\F_q$ has \emph{odd characteristic} ($\operatorname{char}(\F_q) > 2$).
+\item \emph{Geometry of numbers in $\F_q((T^{-1}))^d$:} Bagshaw and Kerr~\cite{BagshawKerr2025} used Mahler's lattice theory in function fields to bound the $k$-fold modular reciprocal energy of a short interval $I_m$ modulo $F$ ($\deg F = r$) by $E_{F,k}(I_m) \le q^{k m + o(m)} + q^{m(3k - 1) - r + o(m)}$ for general $q$. While at $k = 2$ this reaches $|I_m| \le |F|^{1/3}$, the sub-exponential factor $q^{o(m)}$ overwhelms any logarithmic saving when inserted into variable-order H\"older amplification of a single incomplete sum.
+\end{enumerate}
+
+The purpose of this paper is to show that in the fixed binary polynomial ring $\mathcal{A} = \F_2[T]$ ($q = 2$), characteristic-$2$ arithmetic provides a direct, completely elementary mechanism that bypasses lattice geometry altogether and produces \emph{explicit, $2^{o(m)}$-free} energy bounds. Over $\Z$, clearing denominators in the shifted four-point congruence
+\[
+\frac{1}{C + x} - \frac{1}{C + x + \delta_1} \equiv \frac{1}{C + z} - \frac{1}{C + z + \delta_2} \pmod p
+\]
+produces a first-order cross-term $2 C(\delta_1 z - \delta_2 x)$ of size $O(C |Y|^2)$; when $C \asymp p^{1/2}$, preventing modular wraparound forces $|Y| \ll p^{1/4}$. Over $\F_2[T]$, the identity $2 = 0$ makes squaring strictly $\F_2$-linear, $(c + x)^2 = c^2 + x^2$, annihilating the $(x, z)$-dependent cross-term identically. The resulting congruence lifts without wraparound up to $|Y| \le |M|^{1/3}$, and its inhomogeneous solutions are governed by the kernel of an $\F_2$-linear Frobenius operator, which factors explicitly into a rectangle divisor equation of size $\le (6 + m_Y^4)|Y|^2$ (Lemma~\ref{lem:four-energy}). Combined with a zero-remainder Selberg sieve on $\cM_m$ and characteristic-$2$ cancellation of even-multiplicity prime reciprocals, this yields a clean $(\log_2 m)/m$ saving---sharper at $N = |M|^{1/2}$ than the $(\ln q)^{-1/2}$ exponent over $\Z$---uniformly for \emph{all} moduli $M \in \F_2[T]$ down to the Burgess--Karatsuba quarter-root threshold $2^m \ge |M|^{1/4 + \varepsilon}$.
+
+In the second half of the paper, we examine the self-dual half-degree critical shell $\deg x = m = \frac{1}{2}\deg M$ more closely and uncover three exact algebraic structures specific to $\F_2[T]$: a characterization of the reciprocal phase via consecutive $\F_2$-Hankel principal minors and the final partial quotient of the Euclidean continued fraction (Theorem~\ref{thm:hankel}), a zero-sieve-error $\F_{2^m}$ Galois--Moore discriminant trace formula for the irreducible prime shell $\cP_m$ (Theorem~\ref{thm:galois-moore}), and a universal fixed-point-free derangement property of dual-field composite modular inversion (Proposition~\ref{prop:dual-field}).
+
+\subsection{Notation and statement of main results}
+Throughout, let $\mathcal{A} = \F_2[T]$. For $f \in \mathcal{A} \setminus \{0\}$, write $|f| = 2^{\deg f}$ (with $\deg 0 = -\infty$ and $|0| = 0$). For integers $d \ge 0$, denote by
+\[
+\cM_d = \big\{T^d + u : \deg u < d\big\}, \qquad \cP_{< d} = \big\{u \in \mathcal{A} : \deg u < d\big\}, \qquad \cP_d = \big\{P \in \cM_d : P \text{ irreducible}\big\}
+\]
+the monic shell of degree $d$ ($|\cM_d| = 2^d$), the $\F_2$-vector space of polynomials of degree strictly less than $d$ ($|\cP_{< d}| = 2^d$), and the set of monic irreducibles of degree $d$, respectively. The M\"obius function $\mu : \mathcal{A} \setminus \{0\} \to \{-1, 0, 1\}$ is defined by $\mu(f) = (-1)^r$ if $f$ is a product of $r$ distinct monic irreducibles and $\mu(f) = 0$ if $P^2 \mid f$ for some $P \in \bigcup_{d \ge 1}\cP_d$.
+
+For any nonconstant monic polynomial $M \in \cM_{d_M}$ ($d_M \ge 1$) and any $f \in \mathcal{A}$, let $\Res_\infty(f/M) \in \F_2$ be the coefficient of $T^{-1}$ in the formal Laurent expansion of $f(T)/M(T)$ in $\F_2((T^{-1}))$, equivalently $\Res_\infty(f/M) = [T^{d_M - 1}](f \bmod M)$, where $f \bmod M \in \cP_{< d_M}$ is the Euclidean remainder. Then
+\[
+\psi_M(f) := (-1)^{\Res_\infty(f/M)} \in \{\pm 1\}
+\]
+defines a non-degenerate additive character on the finite ring $\mathcal{A}/(M)$. Whenever $\gcd(x, M) = 1$, we write $\overline{x}_M \in \cP_{< d_M}$ for the unique polynomial satisfying $x\,\overline{x}_M \equiv 1 \pmod M$. For an integer $m \ge 1$, a modulus $M \in \cM_{d_M}$, a numerator $a \in \mathcal{A}$ with $\gcd(a, M) = 1$, and an auxiliary coprimality polynomial $G_0 \in \mathcal{A} \setminus \{0\}$, define the incomplete reciprocal sums
+\begin{equation}\label{eq:def-Sm}
+S^{(m)}(M; a; G_0) := \sum_{\substack{x \in \cM_m \\ \gcd(x, M G_0) = 1}} \psi_M\big(a\,\overline{x}_M\big), \qquad
+S_\mu^{(m)}(M; a; G_0) := \sum_{\substack{x \in \cM_m \\ \gcd(x, M G_0) = 1}} \mu(x)\,\psi_M\big(a\,\overline{x}_M\big),
+\end{equation}
+and abbreviate $S^{(m)}(M; a) := S^{(m)}(M; a; 1)$ and $S_\mu^{(m)}(M; a) := S_\mu^{(m)}(M; a; 1)$. When $d_M = 2m$, we further write $S(M; a) := S^{(m)}(M; a)$ and $S_\mu(M; a) := S_\mu^{(m)}(M; a)$ for the self-dual half-degree critical shell.
+
+Our first theorem gives a uniform logarithmic-factor bound across the entire sub-critical and critical interval from full length $d_M = m$ down to the quarter-root threshold $d_M \le (4 - \varepsilon_0)m$.
+
+\begin{theorem}[Short incomplete Kloosterman sums down to the quarter-root threshold]\label{thm:main-quarter}
+Let $\varepsilon_0 \in (0, 2]$. There exists a constant $C(\varepsilon_0) > 0$, depending only on $\varepsilon_0$, such that for every integer $m \ge 2$, every monic polynomial $M \in \cM_{d_M}$ of degree
+\[
+m \le d_M \le (4 - \varepsilon_0)m,
+\]
+every $a \in \mathcal{A}$ with $\gcd(a, M) = 1$, and every nonzero $G_0 \in \mathcal{A}$ with $\deg G_0 \le m^2$, one has
+\begin{equation}\label{eq:main-quarter-bound}
+\big|S^{(m)}(M; a; G_0)\big| \le C(\varepsilon_0)\,\frac{\log_2 m}{m}\,2^m, \qquad
+\big|S_\mu^{(m)}(M; a; G_0)\big| \le C(\varepsilon_0)\,\frac{\log_2 m}{m}\,2^m.
+\end{equation}
+In particular, on the half-degree critical shell $d_M \in \{2m, 2m + 1\}$ ($\varepsilon_0 = 1$), $|S^{(m)}(M; a)|$ and $|S_\mu^{(m)}(M; a)|$ are bounded by $C\,\frac{\log_2 m}{m}\,2^m$ with an absolute constant $C > 0$, uniformly over prime, composite, and non-squarefree moduli $M$.
+\end{theorem}
+
+Next, we study the affine-shifted critical-shell sum for $M \in \cM_{2m}$, $\gcd(a, M) = 1$, and $w_0 \in \cP_{< 2m}$:
+\begin{equation}\label{eq:def-Saff}
+S_{\mathrm{aff}}(M; a, w_0) := \sum_{\substack{x \in \cM_m \\ \gcd(x + w_0, M) = 1}} \psi_M\big(a\,\overline{x + w_0}_M\big).
+\end{equation}
+When $\deg w_0 \le m$, writing $w_1 = w_0 + T^m \in \cP_{< m}$ (or $w_1 = 0$ if $w_0 = T^m$, in which case $x + w_0 \in \cP_{< m}$ splits into dyadic shells $\cM_r$, $0 \le r < m$) reduces~\eqref{eq:def-Saff} directly to Theorem~\ref{thm:main-quarter}. For $\deg w_0 > m$, we establish both nontrivial cancellation throughout the sublinear overhang regime $\deg w_0 = m + o(m)$ and an exact injectivity phase transition explaining why divisor extraction decouples if and only if $\deg w_0 - m < k$.
+
+\begin{theorem}[Affine-shifted shells and quotient-bucket injectivity phase transition]\label{thm:affine-shift}
+Let $m \ge 2$, $M \in \cM_{2m}$, $\gcd(a, M) = 1$, and $w_0 \in \cP_{< 2m}$ with $\deg w_0 = m + \Delta_0$, where $1 \le \Delta_0 \le m - 1$, and set $w_1 := w_0 + T^m \in \cM_{m + \Delta_0}$.
+\begin{enumerate}
+\item[(i)] \emph{(Cancellation for sublinear overhang.)} There exists an absolute constant $C_1 > 0$ such that whenever $1 \le \Delta_0 \le \frac{m}{24}$,
+\begin{equation}\label{eq:affine-bound}
+\big|S_{\mathrm{aff}}(M; a, w_0)\big| \le C_1\,\frac{\Delta_0 + \log_2 m}{m}\,2^m.
+\end{equation}
+In particular, $|S_{\mathrm{aff}}(M; a, w_0)| = o(2^m)$ uniformly whenever $\deg w_0 - m = o(m)$.
+\item[(ii)] \emph{(Strict injectivity at macroscopic overhang.)} For any prime degree $1 \le k \le m - 1$, factoring $w_1 + u = p(Q_p + v)$ ($p \in \cP_k$, $u \in \cP_{< m}$, $Q_p = \lfloor w_1/p \rfloor$, $v \in \cP_{< m - k}$) maps the cofactor set $Q_p + \cP_{< m - k}$ onto the ultrametric coset $H_p T^{m - k} + \cP_{< m - k}$ indexed by the top-bit quotient
+\[
+H_p := \left\lfloor \frac{w_1}{p\,T^{m - k}} \right\rfloor \in \cM_{\Delta_0}.
+\]
+Whenever $\Delta_0 \ge k$, the map $p \mapsto H_p$ is \emph{strictly injective} on $\cP_k$: distinct primes $p_1 \neq p_2 \in \cP_k$ produce pairwise disjoint cofactor boxes $(Q_{p_1} + \cP_{< m - k}) \cap (Q_{p_2} + \cP_{< m - k}) = \emptyset$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main-quarter} immediately yields a mean-square cancellation estimate over shifted linear families of large-degree moduli without performing Weyl differencing (which under modulus reciprocity would introduce a degree-$(2m-1)$ affine shift falling into the injective regime of Theorem~\ref{thm:affine-shift}(ii)).
+
+\begin{corollary}[Mean-square cancellation along shifted linear modulus families]\label{cor:linear-family}
+Let $\varepsilon_0 \in (0, 2]$, $m \ge 2$, and let $D_1$ be an integer satisfying $m \le D_1 \le (3 - \varepsilon_0)m$. Let $x_1 \in \cM_{D_1}$, $u \in \cP_{< D_1}$ with $\gcd(u, x_1) = 1$, $H \in \mathcal{A} \setminus \{0\}$ with B\'ezout representation $u v_u + x_1 q_u = H$ ($\deg v_u < D_1$), and $0 \neq \xi \in \cP_{< m}$. For each $\tilde{a} \in \cM_m$, set $a(\tilde{a}) := \tilde{a} x_1 + u \in \cM_{m + D_1}$ and $w_{a(\tilde{a})} := \tilde{a} v_u + q_u$. Then
+\begin{equation}\label{eq:cor-linear-family}
+\sum_{\tilde{a} \in \cM_m} \big|S^{(m)}\big(a(\tilde{a}); \xi w_{a(\tilde{a})}\big)\big|^2 \ll_{H, \varepsilon_0} \frac{(\log_2 m)^2}{m^2}\,2^{3m}, \qquad
+\sum_{\tilde{a} \in \cM_m} \big|S_\mu^{(m)}\big(a(\tilde{a}); \xi w_{a(\tilde{a})}\big)\big|^2 \ll_{H, \varepsilon_0} \frac{(\log_2 m)^2}{m^2}\,2^{3m},
+\end{equation}
+where~\eqref{eq:def-Sm} extends verbatim to arbitrary numerators $b \in \mathcal{A}$ (not necessarily coprime to $a$) via $S^{(m)}(a; b) := \sum_{x \in \cM_m, \gcd(x, a) = 1} \psi_a(b\,\overline{x}_a)$ and $S_\mu^{(m)}(a; b) := \sum_{x \in \cM_m, \gcd(x, a) = 1} \mu(x)\,\psi_a(b\,\overline{x}_a)$. In particular, for $a(\tilde{a}) = \tilde{a} T^{D_1} + 1$ with numerator $\tilde{a}$, both sums are bounded by $C(\varepsilon_0)^2 \frac{(\log_2 m)^2}{m^2} 2^{3m}$.
+\end{corollary}
+
+When the short variable is restricted to irreducibles in a bilinear decomposition $x = p y$ on the critical shell $\deg M = 2m$, our characteristic-$2$ energy bound upgrades logarithmic cancellation to genuine \emph{power saving} throughout the prime-degree range $k \le \frac{2}{5}m$.
+
+\begin{theorem}[Power-saving bound for prime-bilinear Type-II reciprocal sums]\label{thm:prime-typeII}
+Let $m \ge 5$, $M \in \cM_{2m}$, and $\gcd(a, M) = 1$. For any integer $1 \le k \le \lfloor \frac{2m - 1}{5} \rfloor$ and any complex weights $|\alpha(p)| \le 1$, $|\beta(y)| \le 1$, consider
+\[
+B_{\mathrm{II}}(M; a; k) := \sum_{\substack{p \in \cP_k \\ p \nmid M}} \alpha(p) \sum_{\substack{y \in \cM_{m - k} \\ \gcd(y, M) = 1}} \beta(y)\,\psi_M\big(a\,\overline{p y}_M\big).
+\]
+There exists an absolute constant $C_2 > 0$ such that
+\begin{equation}\label{eq:prime-typeII-bound}
+\big|B_{\mathrm{II}}(M; a; k)\big| \le C_2 \cdot
+\begin{cases}
+m^{3/4}\,2^{-k/12}\,\dfrac{2^m}{k} & \text{if } \dfrac{m}{3} \le k \le \left\lfloor \dfrac{2m - 1}{5} \right\rfloor, \\[10pt]
+m^{1/2}\,2^{-k/20}\,\dfrac{2^m}{k} & \text{if } 1 \le k < \dfrac{m}{3}.
+\end{cases}
+\end{equation}
+In particular, at $k = \lfloor \frac{2m - 1}{5} \rfloor$ one obtains $|B_{\mathrm{II}}(M; a; k)| \ll m^{-1/4}\,2^{\frac{29}{30} m}$.
+\end{theorem}
+
+We now state three exact structural theorems on the half-degree critical shell $M \in \cM_{2m}$. First, expanding $M(T)/x(T)$ and $a(T)/x(T)$ at infinity for $x \in \cM_m$ collapses the $2m \times 2m$ B\'ezout--Sylvester system to an exact $m \times m$ symmetric $\F_2$-Hankel matrix, linking the Kloosterman phase directly to the final linear-complexity jump in the Berlekamp--Massey / Euclidean continued-fraction expansion.
+
+\begin{theorem}[Consecutive $\F_2$-Hankel minors and final continued-fraction partial quotient]\label{thm:hankel}
+Let $m \ge 2$, $M \in \cM_{2m}$, and $a \in \cP_{< 2m}$ with $\gcd(a, M) = 1$. For each $x \in \cM_m$, consider the formal Laurent series expansions in $\F_2((T^{-1}))$:
+\[
+\frac{M(T)}{x(T)} = Q_{M/x}(T) + \sum_{s = 1}^\infty h_s(x)\,T^{-s}, \qquad
+\frac{a(T)}{x(T)} = Q_{a/x}(T) + \sum_{s = 1}^\infty b_s(x; a)\,T^{-s},
+\]
+where $Q_{M/x}, Q_{a/x} \in \mathcal{A}$ and $h_s(x), b_s(x; a) \in \F_2$. Form the $k \times k$ symmetric $\F_2$-Hankel matrix $\mathbf{H}_k(x) := [h_{i + j + 1}(x)]_{0 \le i, j \le k - 1} \in \F_2^{k \times k}$ (with $\det_{\F_2}\mathbf{H}_0(x) := 1$) and the column vector $\mathbf{b}_a(x) := (b_1(x; a), \dots, b_m(x; a))^T \in \F_2^m$. Then for every $x \in \cM_m$:
+\begin{enumerate}
+\item[(i)] $\mathbf{1}_{\gcd(x, M) = 1} = \det_{\F_2}\mathbf{H}_m(x) \in \{0, 1\}$.
+\item[(ii)] Whenever $\gcd(x, M) = 1$, denoting the columns of $\mathbf{H}_m(x)$ by $\mathbf{h}_0(x), \dots, \mathbf{h}_{m-1}(x)$, one has
+\[
+\Res_\infty\!\left(\frac{a\,\overline{x}_M}{M}\right) = \det_{\F_2}\big[\mathbf{h}_0(x), \dots, \mathbf{h}_{m - 2}(x),\, \mathbf{b}_a(x)\big] \in \F_2.
+\]
+\item[(iii)] When $a = 1$, let $(M \bmod x)/x = [0; a_1, a_2, \dots, a_s]$ ($a_j \in \mathcal{A}$, $\deg a_j \ge 1$, $\sum_{j=1}^s \deg a_j = m$) be the unique simple polynomial continued-fraction expansion for $\gcd(x, M) = 1$. Then
+\[
+\Res_\infty\!\left(\frac{\overline{x}_M}{M}\right) = \det_{\F_2}\mathbf{H}_{m - 1}(x) = \mathbf{1}_{\deg a_s = 1},
+\]
+and consequently
+\begin{equation}\label{eq:hankel-sum}
+S(M; 1) = \sum_{x \in \cM_m} \det_{\F_2}\!\big(\mathbf{H}_m(x)\big)\,(-1)^{\det_{\F_2}(\mathbf{H}_{m - 1}(x))}
+= \#\big\{\gcd(x, M) = 1,\ \deg a_s \ge 2\big\} - \#\big\{\gcd(x, M) = 1,\ \deg a_s = 1\big\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Second, on the irreducible prime shell $\cP_m \subset \cM_m$, which constitutes the natural ceiling $|\cP_m| \sim \frac{2^m}{m}$ for multiplicative divisor decompositions, we eliminate the prime sieve entirely by expressing $S_{\mathrm{prime}}(M; a) := \sum_{P \in \cP_m, P \nmid M} \psi_M(a\,\overline{P}_M)$ as a complete rational Artin--Schreier sum over $\F_{2^m}$ twisted by the Moore--Frobenius difference product.
+
+\begin{theorem}[Galois--Moore discriminant trace formula on the irreducible shell]\label{thm:galois-moore}
+Let $m \ge 2$, $M \in \cM_{2m}$, and $a \in \cP_{< 2m}$ with $\gcd(a, M) = 1$. Define the polynomial
+\[
+D_m(X) := \prod_{j = 1}^{m - 1} \big(X + X^{2^j}\big) \in \F_2[X] \qquad (\deg D_m = 2^m - 2),
+\]
+and let $\F_{2^m}^{\mathrm{prim}} := \{\alpha \in \F_{2^m} : [\F_2(\alpha) : \F_2] = m\} = \{\alpha \in \F_{2^m} : D_m(\alpha) \neq 0\}$. Then:
+\begin{enumerate}
+\item[(i)] For every $P \in \cP_m$ with $P \nmid M$ and every root $\alpha \in \F_{2^m}^{\mathrm{prim}}$ of $P$, one has $P'(\alpha) = D_m(\alpha) \neq 0$ and
+\[
+\Res_\infty\!\left(\frac{a\,\overline{P}_M}{M}\right) = \Res_\infty\!\left(\frac{a\,\overline{M}_P}{P}\right) = \Tr_{\F_{2^m}/\F_2}\!\left(\frac{a(\alpha)}{M(\alpha)\,D_m(\alpha)}\right).
+\]
+\item[(ii)] As an exact integer identity,
+\begin{equation}\label{eq:galois-moore-exact}
+S_{\mathrm{prime}}(M; a) = \frac{1}{m} \sum_{\substack{\alpha \in \F_{2^m}^{\mathrm{prim}} \\ M(\alpha) \neq 0}} (-1)^{\Tr_{\F_{2^m}/\F_2}\!\left(\frac{a(\alpha)}{M(\alpha)\,D_m(\alpha)}\right)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Finally, when $M = q_1 q_2$ is the product of two coprime monic degree-$m$ polynomials ($q_2 = q_1 + \Delta$ with $0 \neq \Delta \in \cP_{< m}$), substituting $x = q_1 + r$ ($r \in \cP_{< m}$) collapses $S(q_1 q_2; a)$ without boundary truncation into a full-space inner product of two shifted modular-inversion waves on $\cP_{< m}$ (Lemma~\ref{lem:crt-collapse}). Our final result describes the arithmetic and permutation structure of this dual-field collapse.
+
+\begin{proposition}[Dual-field composite inversion derangement and twin-shift parity]\label{prop:dual-field}
+Let $m \ge 2$.
+\begin{enumerate}
+\item[(i)] \emph{(Parity obstruction at $\Delta = 1$.)} For any $q_1 \in \cP_m$, the shifted polynomial $q_2 = q_1 + 1$ satisfies $T(T + 1) \mid (q_1 + 1)$ and hence is never irreducible. The unique monic polynomial $\Delta \in \mathcal{A} \setminus \{0\}$ of minimal degree for which $\cP_m \cap (\cP_m + \Delta)$ can be nonempty is $\Delta_{\min}(T) = T^2 + T$.
+\item[(ii)] \emph{(Universal fixed-point-free derangement.)} Let $q_1, q_2 \in \cM_m$ be any two coprime monic polynomials of degree $m \ge 1$, set $\Delta := q_1 + q_2 \in \cP_{< m} \setminus \{0\}$, and let
+\[
+\mathcal{U}_{q_1, q_2} := \big\{y \in \cP_{< m} : \gcd(y, q_1) = 1 \text{ and } \gcd(\overline{y}_{q_1} + \Delta, q_2) = 1\big\}.
+\]
+The composite dual-modulus inversion bijection $\Phi_{q_1, \Delta} : \mathcal{U}_{q_1, q_2} \to \mathcal{U}_{q_2, q_1}$ defined by
+\[
+\Phi_{q_1, \Delta}(y) := \overline{\overline{y}_{q_1} + \Delta}_{q_2}
+\]
+has \emph{no fixed points}: $\Phi_{q_1, \Delta}(y) \neq y$ for every $y \in \mathcal{U}_{q_1, q_2}$. When $q_1, q_2 \in \cP_m$ are both irreducible, extending $\overline{0}_{q_i} := 0$ extends $\Phi_{q_1, \Delta}$ to a fixed-point-free permutation (derangement) of the entire vector space $\cP_{< m} \cong \F_2^m$.
+\end{enumerate}
+\end{proposition}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records basic residue identities and establishes a self-contained zero-remainder Selberg sieve bound on $\cM_m$. Section~\ref{sec:energies} proves the explicit characteristic-$2$ four-point reciprocal energy estimate and the higher-order prime reciprocal energy bound. Section~\ref{sec:analytic-proofs} combines these ingredients via three-term H\"older amplification to prove Theorems~\ref{thm:main-quarter}, \ref{thm:affine-shift}, and~\ref{thm:prime-typeII} together with Corollary~\ref{cor:linear-family}. Section~\ref{sec:algebraic-proofs} proves Theorems~\ref{thm:hankel} and~\ref{thm:galois-moore} and Proposition~\ref{prop:dual-field}. Finally, Section~\ref{sec:remarks} discusses three natural barriers to power-saving extensions on the full and prime critical shells.
+
+\section{Preliminaries and a Zero-Remainder Selberg Sieve on $\cM_m$}\label{sec:prelim}
+
+\subsection{Residue characters and CRT collapse}
+Recall that in $\mathcal{A} = \F_2[T]$, addition is coefficientwise modulo $2$ ($f + f = 0$), and the group of units is $\mathcal{A}^\times = \{1\}$, so every nonzero polynomial is uniquely monic. For $M \in \cM_{d_M}$ and $f \in \mathcal{A}$, dividing $f = Q M + R$ with $R \in \cP_{< d_M}$ gives $f(T)/M(T) = Q(T) + R(T) T^{-d_M}(1 + O(T^{-1}))$ in $\F_2((T^{-1}))$, so $\Res_\infty(f/M) = [T^{-1}](f/M) = [T^{d_M - 1}]R$. Thus $\psi_M(f + g) = \psi_M(f)\psi_M(g)$ and $\psi_M(M g) = 1$. Moreover, if $\gcd(a, M) = 1$, then as $\lambda$ ranges over $\cP_{< d_M}$, the map $f \mapsto \psi_M(a \lambda f)$ ranges over all $|M| = 2^{d_M}$ additive characters of $\mathcal{A}/(M)$; orthogonality yields
+\begin{equation}\label{eq:char-orth}
+\sum_{\lambda \in \cP_{< d_M}} \psi_M(a \lambda f) = |M|\,\mathbf{1}_{f \equiv 0 \pmod M} \qquad (f \in \mathcal{A}).
+\end{equation}
+
+\begin{lemma}[Two-modulus partial-fraction reciprocity and half-degree CRT collapse]\label{lem:crt-collapse}
+Let $M_1, M_2 \in \mathcal{A}$ be monic and coprime with $\deg M_i \ge 1$.
+\begin{enumerate}
+\item[(i)] For every $f \in \mathcal{A}$ with $\deg f \le \deg(M_1 M_2) - 2$, one has
+\begin{equation}\label{eq:two-mod-reciprocity}
+\Res_\infty\!\left(\frac{f\,\overline{M_2}_{M_1}}{M_1}\right) + \Res_\infty\!\left(\frac{f\,\overline{M_1}_{M_2}}{M_2}\right) = 0 \quad \text{in } \F_2,
+\end{equation}
+and $\psi_{M_1 M_2}(f) = \psi_{M_1}(f\,\overline{M_2}_{M_1})\,\psi_{M_2}(f\,\overline{M_1}_{M_2})$ holds for all $f \in \mathcal{A}$.
+\item[(ii)] If $q_1, q_2 \in \cM_m$ satisfy $\gcd(q_1, q_2) = 1$ and $\Delta := q_1 + q_2 \in \cP_{< m} \setminus \{0\}$, then for every $a \in \mathcal{A}$ with $\gcd(a, q_1 q_2) = 1$, setting $c_i := (a\,\overline{\Delta}_{q_i}) \bmod q_i \in \cP_{< m} \setminus \{0\}$ ($i = 1, 2$) yields
+\begin{equation}\label{eq:dual-field-collapse}
+S(q_1 q_2; a) = \sum_{\substack{r \in \cP_{< m} \\ \gcd(r, q_1) = 1,\ \gcd(r + \Delta, q_2) = 1}} \psi_{q_1}\big(c_1\,\overline{r}_{q_1}\big)\,\psi_{q_2}\big(c_2\,\overline{r + \Delta}_{q_2}\big).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For any $f \in \mathcal{A}$, put $u_1 := (f\,\overline{M_2}_{M_1}) \bmod M_1 \in \cP_{< \deg M_1}$ and $u_2 := (f\,\overline{M_1}_{M_2}) \bmod M_2 \in \cP_{< \deg M_2}$. By the Chinese Remainder Theorem, $M_2 u_1 + M_1 u_2 \equiv f \pmod{M_1 M_2}$. Since $\deg(M_2 u_1 + M_1 u_2) < \deg(M_1 M_2)$, this means $(f \bmod M_1 M_2) = M_2 u_1 + M_1 u_2$ identically in $\mathcal{A}$. Dividing by $M_1 M_2$ gives
+\[
+\frac{f \bmod M_1 M_2}{M_1 M_2} = \frac{u_1}{M_1} + \frac{u_2}{M_2}.
+\]
+Extracting the $T^{-1}$ coefficient proves $\psi_{M_1 M_2}(f) = \psi_{M_1}(u_1)\psi_{M_2}(u_2)$. When $\deg f \le \deg(M_1 M_2) - 2$, we have $f \bmod M_1 M_2 = f$ and $[T^{-1}](f/(M_1 M_2)) = 0$, giving~\eqref{eq:two-mod-reciprocity}.
+
+(ii) As $x$ varies over $\cM_m$, $r := x + q_1$ varies bijectively over $\cP_{< m}$, with $x \equiv r \pmod{q_1}$ and $x = q_2 + (r + \Delta) \equiv r + \Delta \pmod{q_2}$. Applying~(i) to $f = a\,\overline{x}_{q_1 q_2} \bmod (q_1 q_2)$ and noting that $\overline{q_2}_{q_1} = \overline{q_1 + \Delta}_{q_1} = \overline{\Delta}_{q_1}$ and $\overline{q_1}_{q_2} = \overline{\Delta}_{q_2}$ gives~\eqref{eq:dual-field-collapse}.
+\end{proof}
+
+\subsection{Zero-remainder Selberg sieve on shifted degree-$m$ boxes}
+A decisive simplification in $\F_2[T]$ is that any ultrametric box $w_1 + \cP_{< m}$ of size $2^m$ contains \emph{exactly} $2^{m - \deg d}$ multiples of every polynomial $d$ with $\deg d \le m$, with zero remainder error.
+
+\begin{lemma}[Self-contained zero-remainder Selberg sieve]\label{lem:selberg}
+Let $m \ge 16$, let $2 \le K_0 < K_1 \le \lfloor \frac{m}{4} \rfloor$ be integers, and put $\cP_{\cI} := \bigcup_{k = K_0}^{K_1} \cP_k$. For any fixed polynomial $w_1 \in \mathcal{A}$ (in particular, $w_1 = T^m$, for which $w_1 + \cP_{< m} = \cM_m$), let $\omega_{\cI}(z) := \#\{p \in \cP_{\cI} : p \mid z\}$. There exists an absolute constant $C_{\mathrm{sieve}} > 0$ such that
+\begin{equation}\label{eq:selberg-bound}
+\#\big\{u \in \cP_{< m} : \omega_{\cI}(w_1 + u) = 0\big\} \le C_{\mathrm{sieve}}\,\frac{K_0}{K_1}\,2^m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set the sifting level $D := 2 K_1 \le \lfloor \frac{m}{2} \rfloor$, and let $\mathcal{D}$ be the set of all monic squarefree polynomials $d$ composed exclusively of prime factors in $\cP_{\cI}$ and satisfying $\deg d \le D$ (including $1 \in \mathcal{D}$). For any $d_1, d_2 \in \mathcal{D}$, their least common multiple $\ell = [d_1, d_2]$ satisfies $\deg \ell \le \deg d_1 + \deg d_2 \le 2D \le m$. Writing $w_1 = Q_\ell \ell + r_\ell$ with $r_\ell \in \cP_{< \deg \ell} \subseteq \cP_{< m}$, we have $\ell \mid (w_1 + u)$ for $u \in \cP_{< m}$ if and only if $u = v \ell + r_\ell$ with $v \in \cP_{< m - \deg \ell}$, which has \emph{exact} cardinality $2^{m - \deg \ell} = \frac{2^m}{|\ell|}$.
+
+Hence, for any real weights $\{\lambda_d\}_{d \in \mathcal{D}}$ normalized by $\lambda_1 = 1$,
+\[
+\#\big\{u \in \cP_{< m} : \omega_{\cI}(w_1 + u) = 0\big\}
+\le \sum_{u \in \cP_{< m}} \left(\sum_{\substack{d \in \mathcal{D} \\ d \mid (w_1 + u)}} \lambda_d\right)^2
+= 2^m \sum_{d_1, d_2 \in \mathcal{D}} \frac{\lambda_{d_1}\,\lambda_{d_2}}{|[d_1, d_2]|}.
+\]
+Define the polynomial Euler totient $\varphi(g) := |g| \prod_{p \mid g}(1 - |p|^{-1})$, which satisfies $\sum_{g \mid h} \varphi(g) = |h|$ for every monic $h \in \mathcal{A}$. Substituting $\frac{1}{|[d_1, d_2]|} = \frac{|\gcd(d_1, d_2)|}{|d_1|\,|d_2|} = \frac{1}{|d_1|\,|d_2|} \sum_{g \mid \gcd(d_1, d_2)} \varphi(g)$ diagonalizes the quadratic form:
+\[
+\sum_{d_1, d_2 \in \mathcal{D}} \frac{\lambda_{d_1}\,\lambda_{d_2}}{|[d_1, d_2]|}
+= \sum_{g \in \mathcal{D}} \varphi(g)\,\xi_g^2, \qquad \xi_g := \sum_{\substack{d \in \mathcal{D} \\ g \mid d}} \frac{\lambda_d}{|d|}.
+\]
+By M\"obius inversion on $\mathcal{D}$, $\frac{\lambda_d}{|d|} = \sum_{g \in \mathcal{D},\, d \mid g} \mu(g/d)\,\xi_g$; in particular, $1 = \lambda_1 = \sum_{g \in \mathcal{D}} \mu(g)\,\xi_g$. Choosing Selberg's optimal weights $\xi_g = \frac{\mu(g)}{\varphi(g)\,G(D)}$ with $G(D) := \sum_{g \in \mathcal{D}} \frac{1}{\varphi(g)}$ satisfies $\lambda_1 = 1$ and yields
+\[
+\#\big\{u \in \cP_{< m} : \omega_{\cI}(w_1 + u) = 0\big\} \le \frac{2^m}{G(D)}.
+\]
+
+To bound $G(D)$ from below without asymptotic sieve tables, let $\mathcal{S}(\cI)$ denote the set of \emph{all} monic squarefree polynomials composed of primes in $\cP_{\cI}$ (without degree cap), and set
+\[
+P(\cI) := \prod_{p \in \cP_{\cI}} \left(1 - \frac{1}{|p|}\right)^{-1}
+= \prod_{p \in \cP_{\cI}} \left(1 + \frac{1}{\varphi(p)}\right)
+= \sum_{g \in \mathcal{S}(\cI)} \frac{1}{\varphi(g)}.
+\]
+Consider the product probability measure on $\mathcal{S}(\cI)$ under which each prime $p \in \cP_{\cI}$ divides a random polynomial $\mathbf{g} \in \mathcal{S}(\cI)$ independently with probability $\mathbb{P}(p \mid \mathbf{g}) = \frac{1/\varphi(p)}{1 + 1/\varphi(p)} = \frac{1}{|p|} = 2^{-\deg p}$. Then $\mathbb{P}(\mathbf{g} = g) = \frac{1}{P(\cI)\,\varphi(g)}$ for every $g \in \mathcal{S}(\cI)$, and therefore
+\[
+\frac{G(D)}{P(\cI)} = \mathbb{P}\big(\deg \mathbf{g} \le D\big).
+\]
+By the subfield decomposition of $\F_{2^k}$, $\sum_{d \mid k} d\,|\cP_d| = 2^k$, which yields both $k\,|\cP_k| \le 2^k$ for all $k \ge 1$ and $k\,|\cP_k| \ge 2^k - \sum_{1 \le d \le k/2} 2^d \ge 2^k - 2 \cdot 2^{k/2}$. Using the upper bound $k\,|\cP_k| \le 2^k$, the expected degree of $\mathbf{g}$ satisfies
+\[
+\mathbb{E}[\deg \mathbf{g}] = \sum_{p \in \cP_{\cI}} (\deg p)\,2^{-\deg p}
+= \sum_{k = K_0}^{K_1} \frac{k\,|\cP_k|}{2^k} \le K_1 - K_0 + 1 \le K_1.
+\]
+By Markov's inequality at $D = 2 K_1$,
+\[
+\mathbb{P}\big(\deg \mathbf{g} \ge 2 K_1 + 1\big) \le \frac{\mathbb{E}[\deg \mathbf{g}]}{2 K_1 + 1} \le \frac{K_1}{2 K_1 + 1} < \frac{1}{2},
+\]
+whence $G(D) > \frac{1}{2} P(\cI)$. Finally, using $|\cP_k| \ge \frac{2^k - 2 \cdot 2^{k/2}}{k}$, we have
+\[
+\ln P(\cI) \ge \sum_{k = K_0}^{K_1} \frac{|\cP_k|}{2^k}
+\ge \sum_{k = K_0}^{K_1} \left(\frac{1}{k} - \frac{2}{k\,2^{k/2}}\right)
+\ge \ln\!\left(\frac{K_1 + 1}{K_0}\right) - \sum_{k = 2}^\infty \frac{2}{k\,2^{k/2}}
+\ge \ln\!\left(\frac{K_1}{K_0}\right) - 2,
+\]
+so $G(D) > \frac{e^{-2}}{2} \frac{K_1}{K_0}$, proving~\eqref{eq:selberg-bound} with $C_{\mathrm{sieve}} = 2 e^2$.
+\end{proof}
+
+\section{Characteristic-$2$ Linearization and Explicit Reciprocal Energies}\label{sec:energies}
+
+We now establish the two modular reciprocal energy bounds underlying our analytic results. For any subset $Z \subseteq \{z \in \mathcal{A} : \gcd(z, M) = 1\}$ and integer $s \ge 2$, define the $2s$-fold modular reciprocal energy
+\[
+E_{+, 2s}^{\bmod M}\big(\overline{Z}\big) := \#\left\{(z_1, \dots, z_{2s}) \in Z^{2s} : \sum_{i = 1}^{2s} \overline{z_i}_M \equiv 0 \pmod M\right\}
+\]
+(note that in characteristic $2$, $+ \overline{z_i}_M$ and $- \overline{z_i}_M$ coincide).
+
+\begin{lemma}[Explicit $2^{o(m)}$-free four-point reciprocal energy up to $|Y| \le |M|^{1/3}$]\label{lem:four-energy}
+Let $M \in \cM_{d_M}$ with $d_M \ge 6$, let $m_Y$ be an integer satisfying $1 \le m_Y \le \lfloor \frac{d_M}{3} \rfloor$, and let $c \in \mathcal{A}$ be an arbitrary fixed center polynomial. Define the ultrametric box $Y := c + \cP_{< m_Y}$ ($|Y| = 2^{m_Y}$), and let $Y'' \subseteq \{y \in Y : \gcd(y, M) = 1\}$ be any subset. Then
+\begin{equation}\label{eq:four-energy-bound}
+E_{+, 4}^{\bmod M}\big(\overline{Y''}\big) \le \big(6 + m_Y^4\big)\,|Y|^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every quadruple $(y_1, y_2, y_3, y_4) \in (Y'')^4$ is uniquely parameterized as
+\[
+y_1 = c + x, \qquad y_3 = c + x + \delta_1, \qquad y_2 = c + z, \qquad y_4 = c + z + \delta_2
+\]
+with $(x, z, \delta_1, \delta_2) \in (\cP_{< m_Y})^4$. We partition solutions to
+\begin{equation}\label{eq:four-pt-cong}
+\overline{y_1}_M + \overline{y_3}_M \equiv \overline{y_2}_M + \overline{y_4}_M \pmod M
+\end{equation}
+into disjoint cases.
+
+\smallskip
+\noindent\emph{Case 1 ($\delta_1 = 0$ or $\delta_2 = 0$).} If $\delta_1 = 0$, then $y_1 = y_3$, so $\overline{y_1}_M + \overline{y_3}_M = 0$ in $\mathcal{A}$, forcing $\overline{y_2}_M \equiv \overline{y_4}_M \pmod M$ and hence $y_2 \equiv y_4 \pmod M$. Because $y_2 + y_4 = \delta_2 \in \cP_{< m_Y}$ has degree $< m_Y < d_M = \deg M$, $y_2 \equiv y_4 \pmod M$ holds if and only if $\delta_2 = 0$. Symmetrically, $\delta_2 = 0$ implies $\delta_1 = 0$. For $\delta_1 = \delta_2 = 0$, $(y_1, y_2) \in (Y'')^2$ contributes $|Y''|^2 \le |Y|^2$ quadruples.
+
+\smallskip
+\noindent\emph{Case 2 ($\delta_1 \neq 0$ and $\delta_2 \neq 0$).} Put $A := c + x$ and $B := c + z$. Since $A, A + \delta_1, B, B + \delta_2 \in Y''$ are all coprime to $M$, we have $\overline{A}_M + \overline{A + \delta_1}_M \equiv \delta_1\,\overline{A(A + \delta_1)}_M \pmod M$ and similarly for $B$. Multiplying~\eqref{eq:four-pt-cong} by the invertible product $A(A + \delta_1)B(B + \delta_2)$ modulo $M$ yields
+\[
+\delta_1\big(B^2 + \delta_2 B\big) \equiv \delta_2\big(A^2 + \delta_1 A\big) \pmod M.
+\]
+Using characteristic-$2$ squaring $A^2 = c^2 + x^2$ and $B^2 = c^2 + z^2$ (with zero first-order cross-term) together with $\delta_1 \delta_2 c + \delta_2 \delta_1 c = 0$, this congruence simplifies identically to
+\begin{equation}\label{eq:L-inhom}
+L_{\delta_1, \delta_2}(x, z) := \delta_1\big(z^2 + \delta_2 z\big) + \delta_2\big(x^2 + \delta_1 x\big) \equiv R_{\delta_1, \delta_2} \pmod M,
+\end{equation}
+where $R_{\delta_1, \delta_2} := \big((\delta_1 + \delta_2)c^2\big) \bmod M \in \cP_{< d_M}$ depends only on $(\delta_1, \delta_2, c, M)$. Since $x, z, \delta_1, \delta_2 \in \cP_{< m_Y}$ and $m_Y \le \lfloor \frac{d_M}{3} \rfloor$,
+\[
+\deg L_{\delta_1, \delta_2}(x, z) \le (m_Y - 1) + 2(m_Y - 1) = 3 m_Y - 3 \le d_M - 3 < d_M = \deg M.
+\]
+As both sides of~\eqref{eq:L-inhom} have degree strictly less than $\deg M$, congruence modulo $M$ holds if and only if $L_{\delta_1, \delta_2}(x, z) = R_{\delta_1, \delta_2}$ identically in $\mathcal{A}$.
+
+Crucially, for fixed $(\delta_1, \delta_2) \in (\cP_{< m_Y} \setminus \{0\})^2$, the map $(x, z) \mapsto L_{\delta_1, \delta_2}(x, z)$ is an $\F_2$-linear transformation from $V := \cP_{< m_Y} \times \cP_{< m_Y}$ to $\mathcal{A}$, because $(u + v)^2 + \delta(u + v) = (u^2 + \delta u) + (v^2 + \delta v)$ in characteristic $2$. Consequently, the fiber $L_{\delta_1, \delta_2}^{-1}(R_{\delta_1, \delta_2}) \subseteq V$ is either empty or an affine coset of $\ker_V(L_{\delta_1, \delta_2})$, so its cardinality is at most $|\ker_V(L_{\delta_1, \delta_2})|$. Thus
+\[
+E_{+, 4}^{\bmod M}\big(\overline{Y''}\big) \le |Y|^2 + \sum_{\delta_1, \delta_2 \in \cP_{< m_Y} \setminus \{0\}} \#\big\{(x, z) \in V : \delta_1 z(z + \delta_2) = \delta_2 x(x + \delta_1)\big\}.
+\]
+
+We decompose the homogeneous kernel tuples $(\delta_1, \delta_2, x, z)$ with $\delta_1, \delta_2 \in \cP_{< m_Y} \setminus \{0\}$ and $(x, z) \in V$ satisfying $\delta_1 z(z + \delta_2) = \delta_2 x(x + \delta_1)$ into three mutually exclusive subcases:
+\begin{enumerate}
+\item[(2a)] \emph{Zero-side boundary ($x \in \{0, \delta_1\}$ or $z \in \{0, \delta_2\}$):} Because $\delta_1 \neq 0$ and $\delta_2 \neq 0$ in the integral domain $\mathcal{A}$, one side of $\delta_1 z(z + \delta_2) = \delta_2 x(x + \delta_1)$ vanishes if and only if the other side vanishes, i.e., $x \in \{0, \delta_1\}$ ($2$ choices) and $z \in \{0, \delta_2\}$ ($2$ choices). Across all $(\delta_1, \delta_2) \in (\cP_{< m_Y} \setminus \{0\})^2$, this gives $4(|Y| - 1)^2 < 4|Y|^2$ tuples.
+\item[(2b)] \emph{Diagonal $x = z$ outside (2a) ($x = z \notin \{0, \delta_1, \delta_2\}$):} Substituting $z = x \neq 0$ into $\delta_1 x(x + \delta_2) = \delta_2 x(x + \delta_1)$ yields $(\delta_1 + \delta_2)x^2 = 0$, forcing $\delta_1 = \delta_2$. Across $x \in \cP_{< m_Y} \setminus \{0\}$ and $\delta_1 = \delta_2 \in \cP_{< m_Y} \setminus \{0, x\}$, this gives $(|Y| - 1)(|Y| - 2) < |Y|^2$ tuples.
+\item[(2c)] \emph{Off-diagonal nonzero branch ($x \notin \{0, \delta_1\}$, $z \notin \{0, \delta_2\}$, and $x \neq z$):} Here $x \neq 0$, $z \neq 0$, and $x + z \neq 0$. Expanding $\delta_1 z(z + \delta_2) = \delta_2 x(x + \delta_1)$ as $\delta_1 \delta_2(x + z) + \delta_1 z^2 + \delta_2 x^2 = 0$, multiplying by $(x + z) \neq 0$, and adding $x^2 z^2$ to both sides yields the exact rectangle factorization
+\begin{equation}\label{eq:rect-factor}
+\big(\delta_1(x + z) + x^2\big)\,\big(\delta_2(x + z) + z^2\big) = x^2 z^2 \neq 0 \quad \text{in } \mathcal{A}.
+\end{equation}
+Fix $(x, z) \in (\cP_{< m_Y} \setminus \{0\})^2$ with $x \neq z$. Since $x + z \neq 0$ and $\mathcal{A}^\times = \{1\}$, the map $(\delta_1, \delta_2) \mapsto (D_1, D_2) := (\delta_1(x + z) + x^2,\, \delta_2(x + z) + z^2)$ is strictly injective into the set of ordered monic divisor pairs $D_1 D_2 = x^2 z^2$. Hence the number of valid $(\delta_1, \delta_2)$ for fixed $(x, z)$ is at most $\tau(x^2 z^2) \le \tau(x^2)\,\tau(z^2)$. For any prime-power factorization $f = \prod_i P_i^{e_i}$, the elementary inequality $2e + 1 \le \frac{(e + 1)(e + 2)}{2}$ (as $(e + 1)(e + 2) - 2(2e + 1) = e(e - 1) \ge 0$ for all integers $e \ge 0$) gives $\tau(f^2) = \prod_i (2 e_i + 1) \le \prod_i \binom{e_i + 2}{2} = \tau_3(f)$, where $\tau_3(f) = \#\{(a, b, c) \text{ monic} : a b c = f\}$. Summing over $0 \neq x \in \cP_{< m_Y}$ by degree $d = \deg x \in [0, m_Y - 1]$:
+\[
+\sum_{0 \neq x \in \cP_{< m_Y}} \tau_3(x) = \sum_{d = 0}^{m_Y - 1} \sum_{x \in \cM_d} \tau_3(x) = \sum_{d = 0}^{m_Y - 1} \binom{d + 2}{2} 2^d.
+\]
+For $m_Y = 1, 2$, the right-hand side equals $1 \le 1^2 \cdot 2^1$ and $1 + 3 \cdot 2 = 7 \le 2^2 \cdot 2^2 = 16$, respectively; for $m_Y \ge 3$, $\binom{d + 2}{2} \le \binom{m_Y + 1}{2} = \frac{(m_Y + 1)m_Y}{2} \le m_Y^2$ (since $m_Y + 1 \le 2 m_Y$), so $\sum_{d = 0}^{m_Y - 1} \binom{d + 2}{2} 2^d \le \binom{m_Y + 1}{2}(2^{m_Y} - 1) \le m_Y^2 |Y|$ holds for all $m_Y \ge 1$. Squaring over $(x, z)$ bounds Subcase~(2c) by $m_Y^4 |Y|^2$.
+\end{enumerate}
+Summing Cases~1 and~(2a)--(2c) yields $E_{+, 4}^{\bmod M}(\overline{Y''}) \le (1 + 4 + 1 + m_Y^4)|Y|^2 = (6 + m_Y^4)|Y|^2$.
+\end{proof}
+
+\begin{lemma}[Variable-order characteristic-$2$ prime reciprocal Wick bound]\label{lem:prime-wick}
+Let $M \in \cM_{d_M}$, let $k \ge 1$ and $s_0 \ge 2$ be integers satisfying $(2 s_0 - 1)k < d_M$, and let $\mathcal{Q} \subseteq \{p \in \cP_k : p \nmid M\}$ be any subset of degree-$k$ irreducibles coprime to $M$. Then
+\begin{equation}\label{eq:prime-wick-bound}
+E_{+, 2 s_0}^{\bmod M}\big(\overline{\mathcal{Q}}\big) \le (2 s_0 - 1)!!\,|\mathcal{Q}|^{s_0} \le (2 s_0)^{s_0}\,|\mathcal{Q}|^{s_0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $(p_1, \dots, p_{2 s_0}) \in \mathcal{Q}^{2 s_0}$ satisfy $\sum_{i = 1}^{2 s_0} \overline{p_i}_M \equiv 0 \pmod M$. Collect the distinct irreducibles occurring in the tuple as $Q_1, \dots, Q_r \in \mathcal{Q}$ with multiplicities $e_1, \dots, e_r \ge 1$ ($\sum_{j=1}^r e_j = 2 s_0$). Because addition in $\mathcal{A}/(M)$ has characteristic $2$, every $Q_j$ with even multiplicity $e_j \equiv 0 \pmod 2$ contributes $e_j \overline{Q_j}_M = 0$. Denoting by $\cO := \{Q_j : e_j \equiv 1 \pmod 2\}$ the set of distinct primes with odd multiplicity, we have $t := |\cO| \le 2 s_0$ and
+\[
+\sum_{Q \in \cO} \overline{Q}_M \equiv 0 \pmod M.
+\]
+Suppose toward a contradiction that $\cO \neq \emptyset$ ($1 \le t \le 2 s_0$). Multiplying the congruence by the squarefree product $\Pi_{\cO} := \prod_{Q \in \cO} Q$ gives
+\[
+F_{\cO}(T) := \sum_{Q \in \cO} \frac{\Pi_{\cO}}{Q} \equiv 0 \pmod M.
+\]
+Every summand $\Pi_{\cO}/Q$ is a polynomial of degree $(t - 1)k \le (2 s_0 - 1)k < d_M = \deg M$, so $\deg F_{\cO} < \deg M$, forcing $F_{\cO}(T) = 0$ identically in $\mathcal{A}$. Choosing any $Q_* \in \cO$ and reducing $F_{\cO}(T) = 0$ modulo $Q_*$ kills every summand with $Q \neq Q_*$ and leaves $\prod_{Q \in \cO \setminus \{Q_*\}} Q \equiv 0 \pmod{Q_*}$ (interpreting the empty product for $t = 1$ as $1 \equiv 0 \pmod{Q_*}$), contradicting the irreducibility and distinctness of the elements of $\cO$.
+
+Hence $\cO = \emptyset$: every distinct irreducible $Q_j$ in $(p_1, \dots, p_{2 s_0})$ occurs with even multiplicity $e_j = 2 c_j$ ($\sum_{j=1}^r c_j = s_0$). Sorting the $2 c_j$ positions where $Q_j$ appears as $i_{j, 1} < i_{j, 2} < \dots < i_{j, 2 c_j}$ and pairing $(i_{j, 1}, i_{j, 2}), \dots, (i_{j, 2 c_j - 1}, i_{j, 2 c_j})$ for each $j$ associates to $(p_1, \dots, p_{2 s_0})$ at least one perfect matching of $\{1, \dots, 2 s_0\}$ that is monochromatic on matched pairs. Since $\{1, \dots, 2 s_0\}$ has $(2 s_0 - 1)!!$ perfect matchings and each of the $s_0$ pairs can be assigned an element of $\mathcal{Q}$ in $|\mathcal{Q}|$ ways, the total number of valid $2 s_0$-tuples is at most $(2 s_0 - 1)!!\,|\mathcal{Q}|^{s_0} \le (2 s_0)^{s_0}|\mathcal{Q}|^{s_0}$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:main-quarter}, \ref{thm:affine-shift}, \ref{thm:prime-typeII} and Corollary~\ref{cor:linear-family}}\label{sec:analytic-proofs}
+
+\subsection{Three-term H\"older amplification on a single ultrametric box}
+We first encapsulate the bilinear amplification estimate on a single sub-box $Y = c + \cP_{< m_Y}$.
+
+\begin{lemma}[Single-box prime-bilinear H\"older bound]\label{lem:single-box}
+Let $M \in \cM_{d_M}$ ($d_M \ge 6$), $\gcd(a, M) = 1$, $k \ge 1$, $s_0 \ge 2$, and $1 \le m_Y \le \lfloor \frac{d_M}{3} \rfloor$ satisfy $(2 s_0 - 1)k < d_M$. Let $\mathcal{Q} \subseteq \{p \in \cP_k : p \nmid M\}$, let $Y = c + \cP_{< m_Y}$, let $Y'' \subseteq \{y \in Y : \gcd(y, M) = 1\}$, and let $\alpha : \mathcal{Q} \to \C$ and $\beta : Y'' \to \C$ satisfy $|\alpha(p)| \le 1$ and $|\beta(y)| \le 1$. Then
+\begin{equation}\label{eq:single-box-bound}
+\left|\sum_{p \in \mathcal{Q}} \alpha(p) \sum_{y \in Y''} \beta(y)\,\psi_M\big(a\,\overline{p}_M\,\overline{y}_M\big)\right|
+\le (2 s_0)^{1/4}\,\big(6 + m_Y^4\big)^{\frac{1}{4 s_0}}\,|\mathcal{Q}|^{3/4}\,|Y|\,\left(\frac{|M|}{|Y|^2}\right)^{\frac{1}{4 s_0}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Denote the double sum by $\Sigma$. Applying Cauchy--Schwarz over $p \in \mathcal{Q}$ and using $|\alpha(p)|^2 \le 1$ and $|\beta(y_1)\overline{\beta(y_2)}| \le 1$, we obtain
+\begin{align*}
+|\Sigma|^2 &\le |\mathcal{Q}| \sum_{p \in \mathcal{Q}} \left|\sum_{y \in Y''} \beta(y)\,\psi_M\big(a\,\overline{p}_M\,\overline{y}_M\big)\right|^2 \\
+&\le |\mathcal{Q}| \sum_{y_1, y_2 \in Y''} \left|\sum_{p \in \mathcal{Q}} \psi_M\Big(a\,\big(\overline{y_1}_M + \overline{y_2}_M\big)\,\overline{p}_M\Big)\right|
+= |\mathcal{Q}| \sum_{\lambda \in \cP_{< d_M}} \nu_Y(\lambda)\,\left|\sum_{p \in \mathcal{Q}} \psi_M\big(a\,\lambda\,\overline{p}_M\big)\right|,
+\end{align*}
+where $\nu_Y(\lambda) := \#\{(y_1, y_2) \in (Y'')^2 : \overline{y_1}_M + \overline{y_2}_M \equiv \lambda \pmod M\}$ satisfies $\sum_{\lambda} \nu_Y(\lambda) = |Y''|^2 \le |Y|^2$ and $\sum_{\lambda} \nu_Y(\lambda)^2 = E_{+, 4}^{\bmod M}(\overline{Y''})$. Factoring $\nu_Y(\lambda) = \nu_Y(\lambda)^{\frac{s_0 - 1}{s_0}} \cdot (\nu_Y(\lambda)^2)^{\frac{1}{2 s_0}}$ and applying the three-term H\"older inequality with exponents $(\frac{s_0 - 1}{s_0},\, \frac{1}{2 s_0},\, \frac{1}{2 s_0})$ gives
+\[
+|\Sigma|^2 \le |\mathcal{Q}|\,\big(|Y|^2\big)^{\frac{s_0 - 1}{s_0}}\,\Big(E_{+, 4}^{\bmod M}\big(\overline{Y''}\big)\Big)^{\frac{1}{2 s_0}}\,\left(\sum_{\lambda \in \cP_{< d_M}} \left|\sum_{p \in \mathcal{Q}} \psi_M\big(a\,\lambda\,\overline{p}_M\big)\right|^{2 s_0}\right)^{\frac{1}{2 s_0}}.
+\]
+By character orthogonality~\eqref{eq:char-orth}, the $\lambda$-sum equals $|M|\,E_{+, 2 s_0}^{\bmod M}(\overline{\mathcal{Q}})$. Inserting Lemmas~\ref{lem:four-energy} and~\ref{lem:prime-wick} and taking square roots yields~\eqref{eq:single-box-bound}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-quarter}}
+Fix $\varepsilon_0 \in (0, 2]$. By adjusting $C(\varepsilon_0)$ to cover bounded $m$, we may assume $m \ge m_0(\varepsilon_0)$ is sufficiently large that
+\[
+K_0 := \left\lceil \frac{600}{\varepsilon_0}\,\log_2 m \right\rceil \ge 16, \qquad
+K_1 := \left\lfloor \frac{\varepsilon_0}{16}\,m \right\rfloor > 2 K_0, \qquad
+\frac{2^k}{3 k} \le |\cP_k| - \frac{m^2 + 4m}{k} \quad (\forall\, k \ge K_0).
+\]
+Set $\cI := [K_0, K_1]$, $\cP_{\cI} := \bigcup_{k = K_0}^{K_1} \cP_k$, and $\cP_k'' := \{p \in \cP_k : p \nmid M G_0\}$. Since $\deg(M G_0) \le 4m + m^2$, at most $(m^2 + 4m)/k$ irreducibles of degree $k$ divide $M G_0$, so $\frac{2^k}{3k} \le |\cP_k''| \le \frac{2^k}{k}$ for every $k \in \cI$.
+
+Partition $\cM_m'' := \{x \in \cM_m : \gcd(x, M G_0) = 1\}$ into $\mathcal{E}_0 \sqcup \mathcal{E}_{\mathrm{sq}} \sqcup \mathcal{G}$, where $\mathcal{E}_0 = \{x \in \cM_m'' : \omega_{\cI}(x) = 0\}$, $\mathcal{E}_{\mathrm{sq}} = \{x \in \cM_m'' : \omega_{\cI}(x) \ge 1 \text{ and } \exists p \in \cP_{\cI},\, p^2 \mid x\}$, and $\mathcal{G} = \cM_m'' \setminus (\mathcal{E}_0 \sqcup \mathcal{E}_{\mathrm{sq}})$. By Lemma~\ref{lem:selberg} (with $w_1 = T^m$),
+\[
+|\mathcal{E}_0| \le C_{\mathrm{sieve}}\,\frac{K_0}{K_1}\,2^m \ll_{\varepsilon_0} \frac{\log_2 m}{m}\,2^m, \qquad
+|\mathcal{E}_{\mathrm{sq}}| \le \sum_{k \ge K_0} |\cP_k|\,2^{m - 2k} \le 2^{m - K_0 + 1} \le 2\,m^{-120}\,2^m.
+\]
+For $x \in \mathcal{G}$, every $p \in \cP_{\cI}$ dividing $x$ automatically lies in $\cP_{\cI}'' := \bigcup_{k = K_0}^{K_1} \cP_k''$. Using $1 = \sum_{p \in \cP_{\cI}'',\, p \mid x} \frac{1}{\omega_{\cI}(x)}$ and factoring $x = p y$ ($p \in \cP_k''$, $y \in \cM_{m - k}$, $p \nmid y$), we have $\omega_{\cI}(p y) = 1 + \omega_{\cI}(y)$ and $\mu(p y) = -\mu(y)$. Define
+\[
+\beta_1(y) := \frac{\mathbf{1}_{\gcd(y, M G_0) = 1,\ q^2 \nmid y\ (\forall q \in \cP_{\cI})}}{1 + \omega_{\cI}(y)} \in [0, 1], \qquad \beta_\mu(y) := -\mu(y)\,\beta_1(y) \in [-1, 1].
+\]
+Restoring the terms with $p \mid y$ inside $\sum_{k = K_0}^{K_1} \sum_{p \in \cP_k''} \sum_{y \in \cM_{m - k}} \beta_{*}(y)\psi_M(a\overline{p y}_M)$ adds at most $\sum_{k = K_0}^{K_1} |\cP_k''| 2^{m - 2k} \le 2 m^{-120} 2^m$. Thus, for $* \in \{1, \mu\}$,
+\[
+\big|S_{*}^{(m)}(M; a; G_0)\big| \le \sum_{k = K_0}^{K_1} |S_{k, *}| + O_{\varepsilon_0}\!\left(\frac{\log_2 m}{m}\,2^m\right), \qquad
+S_{k, *} := \sum_{p \in \cP_k''} \sum_{y \in \cM_{m - k}} \beta_{*}(y)\,\psi_M\big(a\,\overline{p}_M\,\overline{y}_M\big).
+\]
+
+For each $k \in [K_0, K_1]$, choose
+\[
+m_Y := \min\!\left(m - k,\, \left\lfloor \frac{d_M}{3} \right\rfloor\right), \qquad
+s_0(k) := \left\lfloor \frac{d_M - 1 + k}{2 k} \right\rfloor.
+\]
+Since $d_M \ge m$ and $k \le \frac{\varepsilon_0}{16} m \le \frac{m}{8}$, we have $m_Y \ge \lfloor \frac{m}{3} \rfloor \ge 5$, $3 m_Y \le d_M$, $(2 s_0(k) - 1)k \le d_M - 1 < d_M$, and
+\[
+s_0(k) > \frac{d_M - 1 - k}{2 k} = \frac{d_M}{2 k}\left(1 - \frac{k + 1}{d_M}\right) \ge \frac{d_M}{2 k}\left(1 - \frac{\varepsilon_0}{12}\right) \ge 3.
+\]
+Partition $\cM_{m - k}$ into $2^{m - k - m_Y}$ disjoint ultrametric boxes $Y_j = c_j + \cP_{< m_Y}$ ($|Y_j| = 2^{m_Y}$). Applying Lemma~\ref{lem:single-box} with $\mathcal{Q} = \cP_k''$, $\alpha \equiv 1$, and $Y_j'' = \{y \in Y_j : \gcd(y, M G_0) = 1\}$ to each box and summing over $1 \le j \le 2^{m - k - m_Y}$ gives
+\[
+|S_{k, *}| \le 2^{m - k}\,(2 s_0(k))^{1/4}\,(6 + m^4)^{\frac{1}{4 s_0(k)}}\,|\cP_k''|^{3/4}\,2^{\frac{d_M - 2 m_Y}{4 s_0(k)}}.
+\]
+Since $|\cP_k''|^{3/4} \le (\frac{2^k}{k})^{3/4} = k^{-3/4} 2^{k - k/4}$ and $(2 s_0(k))^{1/4}(6 + m^4)^{\frac{1}{4 s_0(k)}} k^{-3/4} \ll m^{1/2}$, it remains to bound the exponent $-\frac{k}{4} + \frac{d_M - 2 m_Y}{4 s_0(k)}$:
+\begin{itemize}
+\item If $m_Y = \lfloor \frac{d_M}{3} \rfloor$, then $d_M - 2 m_Y \le \frac{d_M}{3} + 2$, so for $m$ large enough and $\varepsilon_0 \le 2$,
+\[
+\frac{d_M - 2 m_Y}{4 s_0(k)} \le \frac{d_M/3 + 2}{2 d_M(1 - \varepsilon_0/12)}\,k \le \frac{2/5}{2(5/6)}\,k = \frac{6}{25}\,k \implies -\frac{k}{4} + \frac{d_M - 2 m_Y}{4 s_0(k)} \le -\frac{k}{100}.
+\]
+(Note that when $d_M \in [2m, 2m+1]$ and $\varepsilon_0 \le 1$, $1 - \varepsilon_0/12 \ge 11/12$, giving $-\frac{k}{4} + \frac{k}{5} = -\frac{k}{20}$.)
+\item If $m_Y = m - k$, then since $d_M \le (4 - \varepsilon_0)m$ and $k \le \frac{\varepsilon_0}{16} m$,
+\[
+\frac{m - k}{d_M} \ge \frac{1 - \varepsilon_0/16}{4 - \varepsilon_0} = \frac{1}{4} + \frac{3\varepsilon_0}{16(4 - \varepsilon_0)} \ge \frac{1}{4} + \frac{3\varepsilon_0}{64},
+\]
+so $d_M - 2 m_Y \le d_M(\frac{1}{2} - \frac{3\varepsilon_0}{32})$. Note also that $m_Y = m - k \le \lfloor \frac{d_M}{3} \rfloor$ implies $d_M \ge 3(m - k) \ge \frac{21}{8}m$, whence $\frac{k + 1}{d_M} \le \frac{\varepsilon_0}{36}$ for large $m$, giving $4 s_0(k) \ge \frac{2 d_M}{k}(1 - \frac{\varepsilon_0}{36})$. Dividing yields
+\[
+\frac{d_M - 2 m_Y}{4 s_0(k)} \le \frac{\frac{1}{2} - \frac{3\varepsilon_0}{32}}{2\big(1 - \frac{\varepsilon_0}{36}\big)}\,k \le \left(\frac{1}{4} - \frac{\varepsilon_0}{32}\right) k \implies -\frac{k}{4} + \frac{d_M - 2 m_Y}{4 s_0(k)} \le -\frac{\varepsilon_0}{32}\,k.
+\]
+\end{itemize}
+In both cases, setting $\eta(\varepsilon_0) := \min(\frac{1}{100}, \frac{\varepsilon_0}{32}) \ge \frac{\varepsilon_0}{200}$, we obtain $|S_{k, *}| \ll m^{1/2} 2^{-\eta(\varepsilon_0) k} 2^m$. Since $\eta(\varepsilon_0) K_0 \ge \frac{\varepsilon_0}{200} \cdot \frac{600}{\varepsilon_0}\log_2 m = 3\log_2 m$, summing over $k \in [K_0, K_1]$ gives
+\[
+\sum_{k = K_0}^{K_1} |S_{k, *}| \ll_{\varepsilon_0} m^{1/2}\,2^{-\eta(\varepsilon_0) K_0}\,2^m \le m^{-5/2}\,2^m \ll \frac{\log_2 m}{m}\,2^m.
+\]
+This completes the proof of Theorem~\ref{thm:main-quarter}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:affine-shift} and Corollary~\ref{cor:linear-family}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine-shift}]
+Let $w_1 = w_0 + T^m \in \cM_{m + \Delta_0}$ ($1 \le \Delta_0 \le m - 1$), so $x + w_0 = w_1 + u$ as $u$ runs over $\cP_{< m}$.
+
+We prove~(ii) first. Fix $1 \le k \le m - 1$ and $p \in \cP_k$. Dividing $w_1 = p Q_p + r_p$ ($r_p \in \cP_{< k}$), we have $p \mid (w_1 + u)$ for $u \in \cP_{< m}$ if and only if $u = p v + r_p$ with $v \in \cP_{< m - k}$, in which case $(w_1 + u)/p = Q_p + v$. Dividing $Q_p = H_p T^{m - k} + q_{p, \mathrm{low}}$ with $q_{p, \mathrm{low}} \in \cP_{< m - k}$ gives $H_p = \lfloor Q_p / T^{m - k} \rfloor = \lfloor w_1 / (p T^{m - k}) \rfloor \in \cM_{\Delta_0}$, and translation invariance of $\cP_{< m - k}$ maps $Q_p + \cP_{< m - k}$ bijectively onto $H_p T^{m - k} + \cP_{< m - k}$. Now suppose $\Delta_0 \ge k$ and $H_{p_1} = H_{p_2} = H$ for some $p_1, p_2 \in \cP_k$. Then
+\[
+w_1 = H\,p_1\,T^{m - k} + R_1 = H\,p_2\,T^{m - k} + R_2 \qquad (R_1, R_2 \in \cP_{< m}).
+\]
+Adding the two identities in $\mathcal{A}$ gives $H(p_1 + p_2) T^{m - k} = R_1 + R_2 \in \cP_{< m}$. If $p_1 \neq p_2$, then $\deg(p_1 + p_2) \ge 0$, so
+\[
+\Delta_0 + \deg(p_1 + p_2) + (m - k) = \deg\big(H(p_1 + p_2)T^{m - k}\big) \le m - 1 \implies \Delta_0 + \deg(p_1 + p_2) \le k - 1 < k,
+\]
+contradicting $\Delta_0 \ge k$. Hence $p_1 = p_2$, and disjointness of distinct cosets $H T^{m - k} + \cP_{< m - k}$ follows immediately.
+
+For~(i), assume $1 \le \Delta_0 \le \frac{m}{24}$ (with $m$ sufficiently large; bounded $m$ are absorbed into $C_1$). Choose $K_0 := 5\Delta_0 + \lceil 60\log_2 m \rceil$ and $K_1 := \lfloor \frac{m}{4} \rfloor$, so that $K_0 \le \frac{5}{24}m + \lceil 60\log_2 m \rceil < K_1$. By Lemma~\ref{lem:selberg}, the sifted exceptional set $\{u \in \cP_{< m} : \omega_{[K_0, K_1]}(w_1 + u) = 0\}$ has size $\ll \frac{K_0}{K_1} 2^m \asymp \frac{\Delta_0 + \log_2 m}{m} 2^m$, and square factors $p^2 \mid (w_1 + u)$ with $\deg p \ge K_0$ contribute at most $\sum_{k \ge K_0} |\cP_k| 2^{m - 2k + 1} \ll m^{-60} 2^m$.
+
+For each $k \in [K_0, K_1]$, partition $\cP_k' := \{p \in \cP_k : p \nmid M\} = \bigsqcup_{H \in \cM_{\Delta_0}} \cP_{k, H}'$ according to $H_p = H$. Within each bucket $H \in \cM_{\Delta_0}$, as $u = p v + r_p$ varies, the cofactor $y = (w_1 + u)/p = Q_p + v$ ranges bijectively over the $p$-independent box $B_H := H T^{m - k} + \cP_{< m - k}$, which partitions into $2^{m - k - m_Y}$ sub-boxes $Y_{H, j} = c_{H, j} + \cP_{< m_Y}$ with $m_Y = \lfloor \frac{2m}{3} \rfloor < \frac{3}{4}m \le m - k$. Applying Lemma~\ref{lem:single-box} with $s_0(k) = \lfloor \frac{2m - 1 + k}{2k} \rfloor \ge \frac{5m}{6k}$ (for which $\frac{2m - 2 m_Y}{4 s_0(k)} \le \frac{k}{5}$) to each $(H, j)$ and summing over $H \in \cM_{\Delta_0}$ via H\"older's inequality $\sum_{H \in \cM_{\Delta_0}} |\cP_{k, H}'|^{3/4} \le (2^{\Delta_0})^{1/4} |\cP_k'|^{3/4}$ yields
+\[
+|S_k^{\mathrm{aff}}| \ll m^{1/2}\,2^{m - k}\,2^{\Delta_0/4}\,\left(\frac{2^k}{k}\right)^{3/4}\,2^{k/5}
+\ll m^{1/2}\,2^{\frac{\Delta_0}{4} - \frac{k}{20}}\,2^m.
+\]
+Since $k \ge K_0 \ge 5\Delta_0 + 60\log_2 m$ implies $\frac{\Delta_0}{4} - \frac{k}{20} \le -3\log_2 m$, summing over $k \in [K_0, K_1]$ gives $\sum_{k = K_0}^{K_1} |S_k^{\mathrm{aff}}| \ll m^{-3/2} 2^m \ll \frac{\Delta_0 + \log_2 m}{m} 2^m$, proving~\eqref{eq:affine-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:linear-family}]
+For each $\tilde{a} \in \cM_m$, put $a = a(\tilde{a}) = \tilde{a} x_1 + u \in \cM_{m + D_1}$ and $g_a := \gcd(\xi w_a, a)$. From $u v_u + x_1 q_u = H$ and $w_a = \tilde{a} v_u + q_u$, we have $a v_u + x_1 w_a = H$, so $\gcd(w_a, a) \mid H$ and therefore $g_a \mid \xi H$. Write $a = g_a a^\circ$ and $\xi w_a = g_a \lambda_a^\circ$ with $\gcd(\lambda_a^\circ, a^\circ) = 1$. For every $x \in \cM_m$ with $\gcd(x, a) = 1$, cancelling $g_a$ in $\frac{\xi w_a \overline{x}_a}{a}$ gives $\psi_a(\xi w_a \overline{x}_a) = \psi_{a^\circ}(\lambda_a^\circ \overline{x}_{a^\circ})$, so
+\[
+S_{*}^{(m)}(a; \xi w_a) = S_{*}^{(m)}(a^\circ; \lambda_a^\circ; g_a) \qquad (* \in \{1, \mu\},\ \text{with } S_1^{(m)} := S^{(m)}).
+\]
+Split $\tilde{a} \in \cM_m$ according to $\deg g_a$:
+\begin{itemize}
+\item If $\deg g_a \le m$, then $d_{a^\circ} = m + D_1 - \deg g_a$ satisfies $m \le D_1 \le d_{a^\circ} \le (4 - \varepsilon_0)m$ and $\deg g_a \le m \le m^2$, so Theorem~\ref{thm:main-quarter} yields $|S_{*}^{(m)}(a^\circ; \lambda_a^\circ; g_a)| \le C(\varepsilon_0)\frac{\log_2 m}{m} 2^m$.
+\item If $\deg g_a > m$, write $g_a = d_\xi d_H$ with $d_\xi := \gcd(\xi, a) \mid \xi$ and $d_H \mid H$. Then $\deg d_H \le \deg H$ and $\deg d_\xi > m - \deg H$. Every such divisor $d_\xi \mid \xi$ is uniquely determined by its complementary divisor $e := \xi / d_\xi$, which satisfies $\deg e = \deg \xi - \deg d_\xi < \deg H$; thus there are at most $|\cP_{< \deg H}| = 2^{\deg H}$ possible divisors $d_\xi$. Moreover, $d_\xi \mid (\tilde{a} x_1 + u)$ with $\gcd(u, x_1) = 1$ forces $\gcd(d_\xi, x_1) = 1$ and uniquely determines $\tilde{a} \equiv u \overline{x_1}_{d_\xi} \pmod{d_\xi}$, allowing at most $2^{\max(0, m - \deg d_\xi)} \le 2^{\deg H}$ polynomials $\tilde{a} \in \cM_m$ for each $d_\xi$. Consequently, at most $2^{2\deg H}$ elements $\tilde{a} \in \cM_m$ satisfy $\deg g_a > m$, contributing at most $2^{2\deg H}(2^m)^2 = O_H(2^{2m}) \ll \frac{(\log_2 m)^2}{m^2} 2^{3m}$.
+\end{itemize}
+Summing over $\tilde{a} \in \cM_m$ proves~\eqref{eq:cor-linear-family}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:prime-typeII}}
+Let $M \in \cM_{2m}$ ($d_M = 2m$) and $1 \le k \le \lfloor \frac{2m - 1}{5} \rfloor$. Set $\mathcal{Q} := \{p \in \cP_k : p \nmid M\}$ ($|\mathcal{Q}| \le \frac{2^k}{k}$), $m_Y := \min(m - k, \lfloor \frac{2m}{3} \rfloor)$, and $s_0(k) := \lfloor \frac{2m - 1 + k}{2 k} \rfloor$. Since $5k \le 2m - 1$, we have $s_0(k) \ge 3$ and $(2 s_0(k) - 1)k \le 2m - 1 < 2m$. Partitioning $\cM_{m - k}$ into $2^{m - k - m_Y}$ boxes $Y_j = c_j + \cP_{< m_Y}$ and applying Lemma~\ref{lem:single-box} to each box gives
+\[
+\big|B_{\mathrm{II}}(M; a; k)\big| \le 2^{m - k}\,(2 s_0(k))^{1/4}\,(6 + m^4)^{\frac{1}{4 s_0(k)}}\,\left(\frac{2^k}{k}\right)^{3/4}\,2^{\frac{2m - 2 m_Y}{4 s_0(k)}}.
+\]
+\begin{itemize}
+\item When $\frac{m}{3} \le k \le \lfloor \frac{2m - 1}{5} \rfloor$, we have $m - k \le \frac{2m}{3}$, so $m_Y = m - k$, $2m - 2 m_Y = 2k$, and $s_0(k) = 3$. Then $(6 + m^4)^{1/12} \ll m^{1/3}$, $k^{-3/4} = k^{1/4}/k \le m^{1/4}/k$, and the power of $2$ equals $2^{m - k + \frac{3}{4}k + \frac{2k}{12}} = 2^{m - k/12}$, yielding $|B_{\mathrm{II}}(M; a; k)| \ll m^{7/12} 2^{-k/12} \frac{2^m}{k} \le m^{3/4} 2^{-k/12} \frac{2^m}{k}$.
+\item When $1 \le k < \frac{m}{3}$, we have $m_Y = \lfloor \frac{2m}{3} \rfloor$ (so $2m - 2 m_Y \le \frac{2m}{3} + 2$) and $r := s_0(k) \ge 3$. By definition of $s_0(k)$, $\frac{2m - 1 + k}{2 k} < r + 1$, which rearranges to $m < \frac{2r + 1}{2} k + \frac{1}{2}$. Substituting this bound into the exponent of $2$ gives
+\[
+-\frac{k}{4} + \frac{2m - 2 m_Y}{4 r} \le -\frac{k}{4} + \frac{(2r + 1)k/3 + 7/3}{4 r} = -\left(\frac{1}{12} - \frac{1}{12 r}\right) k + \frac{7}{12 r} \le -\frac{k}{18} + \frac{7}{36},
+\]
+since $r \ge 3$. Moreover, for $k \le m^{1/2}$ we have $r \ge \frac{1}{2} m^{1/2}$, so $(2r)^{1/4}(6 + m^4)^{\frac{1}{4r}} k^{1/4} \ll m^{1/4} \cdot O(1) \cdot m^{1/8} \ll m^{1/2}$; while for $m^{1/2} < k < \frac{m}{3}$, the extra factor $2^{-k/18} / 2^{-k/20} = 2^{-k/180} < 2^{-m^{1/2}/180}$ absorbs $m^{1/4}$ into an absolute constant, yielding $|B_{\mathrm{II}}(M; a; k)| \ll m^{1/2} 2^{-k/20} \frac{2^m}{k}$.
+\end{itemize}
+This establishes~\eqref{eq:prime-typeII-bound}. \qed
+
+\section{Algebraic and Combinatorial Structures in Characteristic $2$}\label{sec:algebraic-proofs}
+
+\subsection{Hankel determinants and continued fractions: Proof of Theorem~\ref{thm:hankel}}
+Fix $M \in \cM_{2m}$, $a \in \cP_{< 2m}$ with $\gcd(a, M) = 1$, and $x \in \cM_m$. Consider the B\'ezout linear system for pairs $(y, k) \in \cP_{< 2m} \times \cP_{< m}$:
+\begin{equation}\label{eq:bezout-hankel}
+x(T)\,y(T) + k(T)\,M(T) = a(T).
+\end{equation}
+Write $k(T) = \sum_{j = 0}^{m - 1} \kappa_j T^j$ with $\boldsymbol{\kappa} = (\kappa_0, \dots, \kappa_{m - 1})^T \in \F_2^m$. Dividing~\eqref{eq:bezout-hankel} by $x(T)$ in the Laurent field $\F_2((T^{-1}))$ yields
+\[
+y(T) + k(T)\,\frac{M(T)}{x(T)} = \frac{a(T)}{x(T)}.
+\]
+Because $y(T) \in \mathcal{A}$ contains no negative powers of $T$, while $\deg y < 2m$ and $\deg k < m$ imply $\deg(k M + a) < 3m$ (so any polynomial quotient $y(T) := Q_{a/x}(T) + \lfloor k(T)\frac{M(T)}{x(T)} \rfloor$ automatically has degree $< 2m$), a vector $\boldsymbol{\kappa} \in \F_2^m$ extends to a solution $(y, k) \in \cP_{< 2m} \times \cP_{< m}$ of~\eqref{eq:bezout-hankel} if and only if the coefficients of $T^{-1}, T^{-2}, \dots, T^{-m}$ in $k(T)\frac{M(T)}{x(T)}$ match those of $\frac{a(T)}{x(T)}$; notice that once $T^{-1}, \dots, T^{-m}$ vanish in the proper fractional part $\frac{(k M + a) \bmod x}{x}$ of denominator degree $m$, the numerator $(k M + a) \bmod x \in \cP_{< m}$ must vanish identically! For $1 \le i \le m$,
+\[
+[T^{-i}]\left(k(T)\,\frac{M(T)}{x(T)}\right) = \sum_{j = 0}^{m - 1} \kappa_j\,[T^{-(i + j)}]\!\left(\frac{M(T)}{x(T)}\right) = \sum_{j = 0}^{m - 1} h_{i + j}(x)\,\kappa_j.
+\]
+Hence~\eqref{eq:bezout-hankel} is equivalent to the $m \times m$ $\F_2$-linear system $\mathbf{H}_m(x)\,\boldsymbol{\kappa} = \mathbf{b}_a(x)$.
+
+\smallskip
+\noindent\emph{Proof of (i).} A nonzero vector $\boldsymbol{\kappa} \in \F_2^m \setminus \{0\}$ (corresponding to $0 \neq k \in \cP_{< m}$) lies in $\ker \mathbf{H}_m(x)$ if and only if there exists $y \in \cP_{< 2m}$ with $x y + k M = 0$, i.e., $x \mid k M$. Since $0 \le \deg k < m = \deg x$, such a nonzero $k$ exists if and only if $\gcd(x, M) \neq 1$. Thus $\mathbf{H}_m(x)$ is nonsingular over $\F_2$ ($\det_{\F_2}\mathbf{H}_m(x) = 1$) if and only if $\gcd(x, M) = 1$.
+
+\smallskip
+\noindent\emph{Proof of (ii).} Assume $\gcd(x, M) = 1$, so~\eqref{eq:bezout-hankel} has the unique solution $y = (a\,\overline{x}_M) \bmod M \in \cP_{< 2m}$ and $k \in \cP_{< m}$. Since $x \in \cM_m$ and $M \in \cM_{2m}$ are both monic while $\deg a \le 2m - 1 < 3m - 1$, comparing the coefficient of $T^{3m - 1}$ on both sides of~\eqref{eq:bezout-hankel} gives
+\[
+[T^{2m - 1}]y(T) + [T^{m - 1}]k(T) = [T^{3m - 1}]a(T) = 0 \implies \Res_\infty\!\left(\frac{a\,\overline{x}_M}{M}\right) = [T^{2m - 1}]y(T) = \kappa_{m - 1}.
+\]
+Applying Cramer's rule over $\F_2$ to $\mathbf{H}_m(x)\,\boldsymbol{\kappa} = \mathbf{b}_a(x)$ with $\det_{\F_2}\mathbf{H}_m(x) = 1$ yields $\kappa_{m - 1} = \det_{\F_2}[\mathbf{h}_0(x), \dots, \mathbf{h}_{m-2}(x), \mathbf{b}_a(x)]$.
+
+\smallskip
+\noindent\emph{Proof of (iii).} When $a = 1$ and $x \in \cM_m$ is monic of degree $m$, we have $\frac{1}{x(T)} = T^{-m} + O(T^{-m-1})$, so $\mathbf{b}_1(x) = (0, \dots, 0, 1)^T$. Expanding the determinant in~(ii) along the last column gives $\Res_\infty(\overline{x}_M / M) = \det_{\F_2}\mathbf{H}_{m - 1}(x)$.
+
+To relate $\det_{\F_2}\mathbf{H}_{m - 1}(x)$ to the continued fraction of $\frac{r_0(T)}{x(T)} = \sum_{s = 1}^\infty h_s(x) T^{-s}$, where $r_0 := M \bmod x \in \cP_{< m}$ satisfies $\gcd(r_0, x) = 1$, expand $\frac{r_0}{x} = [0; a_1, \dots, a_s]$ via the Euclidean algorithm $r_{-1} := x$, $r_{j - 1} = a_j r_j + r_{j + 1}$ ($1 \le j \le s$, $r_{s + 1} = 0$, $r_s = 1$). Let $p_j / q_j = [0; a_1, \dots, a_j]$ ($0 \le j \le s$) be the convergents ($q_0 = 1$, $q_1 = a_1$, $q_j = a_j q_{j - 1} + q_{j - 2}$), with strictly increasing degrees $0 = D_0 < D_1 < \dots < D_s = m$ ($D_j = \sum_{i = 1}^j \deg a_i$). Recall the classical Pad\'e--Hankel nonsingularity criterion (which we verify directly in four lines): for $1 \le d \le m$, $\det_{\F_2}\mathbf{H}_d(x) = 0$ if and only if there exists $0 \neq u \in \cP_{< d}$ such that $u(T)\frac{r_0(T)}{x(T)} = v(T) + O(T^{-(d + 1)})$ for some $v \in \mathcal{A}$, i.e., $\deg(u r_0 + v x) \le m - d - 1$. For any $0 \le j < s$, the convergent identity $\frac{r_0}{x} + \frac{p_j}{q_j} = O(T^{-(D_j + D_{j + 1})})$ gives $\deg(q_j r_0 + p_j x) = m - D_{j + 1}$:
+\begin{itemize}
+\item If $D_j < d < D_{j + 1}$, taking $u = q_j \in \cP_{< d}$ and $v = p_j$ gives $\deg(u r_0 + v x) = m - D_{j + 1} \le m - d - 1$, so $\det_{\F_2}\mathbf{H}_d(x) = 0$.
+\item If $d = D_j$ ($1 \le j \le s$), suppose $0 \neq u \in \cP_{< D_j}$ and $v \in \mathcal{A}$ satisfied $\deg(u r_0 + v x) \le m - D_j - 1$. Since $q_j p_{j - 1} + p_j q_{j - 1} = 1$, eliminating $r_0$ or $x$ against $\deg(q_j r_0 + p_j x) = m - D_{j + 1}$ gives $x(u p_j + v q_j) = q_j(u r_0 + v x) + u(q_j r_0 + p_j x)$, whose right-hand side has degree $\le \max(D_j + m - D_j - 1,\, D_j - 1 + m - D_{j + 1}) = m - 1 < \deg x$. Thus $u p_j + v q_j = 0$, contradicting $\gcd(p_j, q_j) = 1$ and $0 \le \deg u < D_j = \deg q_j$. Hence $\det_{\F_2}\mathbf{H}_{D_j}(x) = 1$.
+\end{itemize}
+Therefore $\{d \in \{1, \dots, m\} : \det_{\F_2}\mathbf{H}_d(x) = 1\} = \{D_1, \dots, D_s\}$. Specializing to $d = m - 1$ (and noting $D_s = m$) shows that $\det_{\F_2}\mathbf{H}_{m - 1}(x) = 1 \iff D_{s - 1} = m - 1 \iff \deg a_s = D_s - D_{s - 1} = 1$ (valid also for $s = 1$, where $D_0 = 0 = m - 1$ cannot hold for $m \ge 2$ and indeed $\deg a_1 = m \ge 2$, while $\mathbf{H}_{m - 1}$ has zero first row since $\deg r_0 = 0 \implies h_1 = \dots = h_{m-1} = 0$). Summing over $x \in \cM_m$ yields~\eqref{eq:hankel-sum}. \qed
+
+\subsection{Galois--Moore trace formula: Proof of Theorem~\ref{thm:galois-moore}}
+Let $M \in \cM_{2m}$ and $a \in \cP_{< 2m}$ with $\gcd(a, M) = 1$. For any $P \in \cP_m$ with $P \nmid M$, we have $\gcd(P, M) = 1$ and $\deg a \le 2m - 1 \le 3m - 2 = \deg(P M) - 2$ (as $m \ge 1$), so Lemma~\ref{lem:crt-collapse}(i) gives $\Res_\infty(a\,\overline{P}_M / M) = \Res_\infty(a\,\overline{M}_P / P)$.
+
+Let $\alpha \in \F_{2^m}^{\mathrm{prim}}$ be a root of $P(T) = 0$. Over $\F_{2^m}$, $P(T)$ splits into $m$ distinct linear factors $P(T) = \prod_{j = 0}^{m - 1}(T + \alpha^{2^j})$. Differentiating at $T = \alpha$ gives
+\[
+P'(\alpha) = \prod_{j = 1}^{m - 1} \big(\alpha + \alpha^{2^j}\big) = D_m(\alpha) \neq 0.
+\]
+Put $g(T) := (a\,\overline{M}_P) \bmod P \in \cP_{< m}$. Because $P$ is separable of degree $m > \deg g$, Lagrange's partial-fraction expansion over $\F_{2^m}(T)$ reads
+\[
+\frac{g(T)}{P(T)} = \sum_{j = 0}^{m - 1} \frac{g(\alpha^{2^j})}{P'(\alpha^{2^j})\,(T + \alpha^{2^j})}
+= \sum_{j = 0}^{m - 1} \left(\frac{g(\alpha)}{P'(\alpha)}\right)^{2^j}\,\big(T^{-1} + O(T^{-2})\big).
+\]
+Since $P(\alpha) = 0$ and $a(T)\,\overline{M}_P(T) \equiv g(T) \pmod{P(T)}$, evaluating at $T = \alpha$ in $\F_{2^m}$ gives $M(\alpha) \neq 0$ (as $P \nmid M$) and $g(\alpha) = a(\alpha)/M(\alpha)$. Extracting the $T^{-1}$ coefficient above yields
+\[
+\Res_\infty\!\left(\frac{a\,\overline{M}_P}{P}\right) = \sum_{j = 0}^{m - 1} \left(\frac{a(\alpha)}{M(\alpha)\,D_m(\alpha)}\right)^{2^j}
+= \Tr_{\F_{2^m}/\F_2}\!\left(\frac{a(\alpha)}{M(\alpha)\,D_m(\alpha)}\right),
+\]
+proving~(i). Finally, $\F_{2^m}^{\mathrm{prim}}$ is the disjoint union of the $m$-element Galois orbits of all $P \in \cP_m$, and $M(\alpha) = 0$ for $\alpha \in \F_{2^m}^{\mathrm{prim}}$ if and only if the minimal polynomial $P \in \cP_m$ of $\alpha$ divides $M$. Summing over $\alpha \in \F_{2^m}^{\mathrm{prim}}$ with $M(\alpha) \neq 0$ counts each $P \in \cP_m$ ($P \nmid M$) with exact multiplicity $m$, proving~\eqref{eq:galois-moore-exact}. \qed
+
+\subsection{Dual-field inversion derangement: Proof of Proposition~\ref{prop:dual-field}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:dual-field}]
+(i) For $m \ge 2$, an irreducible polynomial $q_1 \in \cP_m$ cannot be divisible by $T$ or $T + 1$, so $q_1(0) = 1$ and $q_1(1) = 1$ in $\F_2$. Thus $q_2 = q_1 + 1$ satisfies $q_2(0) = q_2(1) = 0$, whence $T(T + 1) \mid (q_1 + 1)$, forcing $q_2$ to be reducible. More generally, if $q_1 \in \cP_m$ and $q_1 + \Delta \in \cP_m$ ($m \ge 2$, $\Delta \neq 0$), then $\Delta(0) = q_1(0) + q_2(0) = 0$ and $\Delta(1) = q_1(1) + q_2(1) = 0$, so $(T^2 + T) \mid \Delta$ and $\deg \Delta \ge 2$. Since $(T^2 + T + 1)$ has no twin at $m = 2$, while at $m = 3$ both $T^3 + T + 1$ and $(T^3 + T + 1) + (T^2 + T) = T^3 + T^2 + 1$ lie in $\cP_3$, $\Delta_{\min}(T) = T^2 + T$ is minimal.
+
+(ii) Let $q_1, q_2 \in \cM_m$ ($m \ge 1$) satisfy $\gcd(q_1, q_2) = 1$, and put $\Delta := q_1 + q_2 \in \cP_{< m} \setminus \{0\}$. Note that $\gcd(\Delta, q_1) = \gcd(q_1 + q_2, q_1) = \gcd(q_2, q_1) = 1$. Suppose toward a contradiction that $\Phi_{q_1, \Delta}(y) = y$ for some $y \in \mathcal{U}_{q_1, q_2}$, i.e., $\overline{\overline{y}_{q_1} + \Delta}_{q_2} = y$. Then $\gcd(y, q_2) = 1$ and, setting $r_1 := \overline{y}_{q_1} \in \cP_{< m}$, we have $\overline{y}_{q_2} = r_1 + \Delta \in \cP_{< m}$. By definition of modular inverses, there exist polynomials $k_1, k_2 \in \mathcal{A}$ such that
+\[
+y\,r_1 + 1 = k_1\,q_1, \qquad y\,(r_1 + \Delta) + 1 = k_2\,(q_1 + \Delta).
+\]
+Since $\deg y \le m - 1$ and $\deg r_1, \deg(r_1 + \Delta) \le m - 1$, we have $\deg(k_i q_i) \le \max(0, 2m - 2)$, so $\deg k_1 < m$ and $\deg k_2 < m$ (with $k_1 = k_2 = 0$ if $m = 1$). Adding the two identities in $\mathcal{A}$ eliminates $y r_1 + 1$ and yields
+\[
+y\,\Delta = (k_1 + k_2)\,q_1 + k_2\,\Delta \iff (y + k_2)\,\Delta = (k_1 + k_2)\,q_1.
+\]
+Hence $\Delta \mid (k_1 + k_2) q_1$. Since $\gcd(\Delta, q_1) = 1$, Euclid's lemma implies $\Delta \mid (k_1 + k_2)$. Comparing degrees on both sides gives
+\[
+\deg(k_1 + k_2) + m = \deg\big((k_1 + k_2) q_1\big) = \deg\big((y + k_2)\Delta\big) \le (m - 1) + \deg \Delta,
+\]
+so $\deg(k_1 + k_2) \le \deg \Delta - 1 < \deg \Delta$. The only polynomial of degree strictly less than $\deg \Delta$ divisible by $\Delta$ is $0$, so $k_1 + k_2 = 0$, i.e., $k_1 = k_2$. Since $\Delta \neq 0$, $(y + k_2)\Delta = 0$ then forces $y = k_2 = k_1$. Substituting $k_1 = y$ back into $y r_1 + 1 = k_1 q_1$ gives $y(q_1 + r_1) = 1$ in $\mathcal{A}$, which is impossible because $\deg(q_1 + r_1) = \deg q_1 = m \ge 1$.
+
+Finally, when $q_1, q_2 \in \cP_m$ are both irreducible, $\mathcal{U}_{q_1, q_2} = \cP_{< m} \setminus \{0, \overline{\Delta}_{q_1}\}$, and extending $\overline{0}_{q_i} := 0$ maps $0 \mapsto \overline{\Delta}_{q_2} \neq 0$ and $\overline{\Delta}_{q_1} \mapsto 0 \neq \overline{\Delta}_{q_1}$, completing a fixed-point-free permutation of $\cP_{< m}$.
+\end{proof}
+
+\section{Concluding Remarks and Open Obstructions}\label{sec:remarks}
+
+We record three sharp structural boundaries that delineate the reach of the present methods over $\F_2[T]$:
+
+\begin{enumerate}
+\item \emph{The irreducible prime-shell barrier $|\cP_m| \sim 2^m / m$ and Moore discriminant genus.} Any multiplicative decomposition $x = u v$ ($1 \le \deg u < m$) of $\cM_m$ leaves the prime shell $\cP_m \subset \cM_m$ untouched, capping pure multiplicative sumset savings at $O(2^m / m)$ (up to the sieve factor $\log_2 m$). Meanwhile, although Theorem~\ref{thm:galois-moore} converts $S_{\mathrm{prime}}(M; a)$ without sieve loss into a complete sum over $\F_{2^m}$, the denominator $M(X) D_m(X)$ has factor $X^{2^{m-1}} + X$ contributing $2^{m-1} - O(m 2^{m/2})$ distinct simple poles in $\overline{\F_2}$ (since $\gcd(m - 1, m) = 1$). Because simple poles have odd order and cannot be reduced by Artin--Schreier coboundaries $h(X)^2 + h(X)$, the associated curve $Y^2 + Y = a(X)/(M(X) D_m(X))$ has genus $g \asymp 2^{m - 1}$, for which Weil's bound $\frac{1}{m} \cdot 2 g \cdot 2^{m/2} \asymp \frac{1}{m} 2^{\frac{3}{2} m}$ exceeds the trivial bound $\frac{2^m}{m}$. Bounding $S_{\mathrm{prime}}(M; a) = o(2^m / m)$ at $d_M = 2m$ is thus the exact $\F_2[T]$ analogue of the Duke--Friedlander--Iwaniec prime-denominator critical subconvexity problem.
+
+\item \emph{The balanced semiprime window $k \in (\frac{2}{5}m, \frac{1}{2}m]$ on the critical shell.} In Theorem~\ref{thm:prime-typeII}, power saving holds up to $k \le \lfloor \frac{2m - 1}{5} \rfloor$ because $s_0 = 3$ satisfies $(2 s_0 - 1)k = 5k < 2m$. On the complementary balanced window $\frac{2}{5}m < k \le \frac{1}{2}m$ (where semiprimes $p_1 p_2$ account for $\sim \ln(\frac{3}{2})\frac{2^m}{m}$ elements of $\cM_m$), six-fold prime reciprocals wrap around modulo $M$, forcing $s_0 = 2$; at $s_0 = 2$ and $m_Y = m - k$, the exponent in Lemma~\ref{lem:single-box} satisfies $-\frac{k}{4} + \frac{2m - 2(m - k)}{8} = 0$.
+
+\item \emph{Boolean algebraic degree of Hankel phases.} In Theorem~\ref{thm:hankel}(iii), expanding $x(T) = T^m(1 + u(T))$ shows that the Laurent coefficients $h_s(x) = [T^{-s}](M(T) T^{-m} \sum_{\ell \ge 0} u(T)^\ell)$ depend nonlinearly on the $m$ binary coefficients of $x$ up to degree $\ell \le m + s$. As a Boolean polynomial on $\F_2^m$, the phase $\det_{\F_2}\mathbf{H}_{m - 1}(x)$ generically attains full algebraic degree $m - 1$ or $m$, placing~\eqref{eq:hankel-sum} beyond low-degree Reed--Muller / Gowers bias bounds, while the global remainder relation $r_0(x) = M \bmod x$ prevents local pairing of the final partial quotient $a_s$.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bagshaw2024}
+C.~Bagshaw, \emph{Bilinear forms with Kloosterman and Gauss sums in function fields}, Finite Fields Appl. \textbf{96} (2024), Paper No.~102421.
+
+\bibitem{Bagshaw2026}
+C.~Bagshaw, \emph{Bilinear Kloosterman sums in function fields and the distribution of irreducible polynomials}, Canad. J. Math. \textbf{78} (2026), no.~1, 302--327 (arXiv:2401.10399).
+
+\bibitem{BagshawKerr2025}
+C.~Bagshaw and B.~Kerr, \emph{Lattices in function fields and applications}, Mathematika \textbf{71} (2025), no.~2, Paper No.~e70010, 62~pp. (arXiv:2304.05009).
+
+\bibitem{BagshawShparlinski2022}
+C.~Bagshaw and I.~E. Shparlinski, \emph{Energy bounds, bilinear sums and their applications in function fields}, Finite Fields Appl. \textbf{82} (2022), Paper No.~102048.
+
+\bibitem{BourgainGaraev2014}
+J.~Bourgain and M.~Z. Garaev, \emph{Sumsets of reciprocals in prime fields and multilinear Kloosterman sums}, Izv. Math. \textbf{78} (2014), no.~4, 656--707.
+
+\bibitem{Karatsuba1995}
+A.~A. Karatsuba, \emph{Analogues of Kloosterman sums}, Izv. Math. \textbf{59} (1995), no.~5, 971--981.
+
+\bibitem{Korolev2018}
+M.~A. Korolev, \emph{On Kloosterman sums with multiplicative coefficients}, Izv. Math. \textbf{82} (2018), no.~4, 647--661 (arXiv:1610.09171).
+
+\bibitem{Korolev2022}
+M.~A. Korolev, \emph{Vinogradov's sieve and an estimate for an incomplete Kloosterman sum}, Sb. Math. \textbf{213} (2022), no.~2, 216--234.
+
+\bibitem{LidlNiederreiter1997}
+R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Encyclopedia of Mathematics and its Applications, vol.~20, Cambridge University Press, Cambridge, 1997.
+
+\bibitem{Rosen2002}
+M.~Rosen, \emph{Number Theory in Function Fields}, Graduate Texts in Mathematics, vol.~210, Springer-Verlag, New York, 2002.
+
+\bibitem{SawinShusterman2025}
+W.~Sawin and M.~Shusterman, \emph{Short sums of trace functions over function fields and their applications}, preprint (2025), arXiv:2512.24080.
+
+\bibitem{Semenova2022}
+N.~K. Semenova, \emph{New estimates for short Kloosterman sums with weights}, Izv. Math. \textbf{86} (2022), no.~3, 560--585.
+
+\end{thebibliography}
+
+\end{document}
