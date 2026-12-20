@@ -1,0 +1,18 @@
+name = "f2_critical_reciprocal_energy"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["F2CriticalReciprocalEnergy"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "f2_prime_shell_kloosterman"
+path = "../../04_F2T_Prime_Shell_Kloosterman_and_Cartier_Postnikov/f2_prime_shell_kloosterman"
+
+[[lean_lib]]
+name = "F2CriticalReciprocalEnergy"
