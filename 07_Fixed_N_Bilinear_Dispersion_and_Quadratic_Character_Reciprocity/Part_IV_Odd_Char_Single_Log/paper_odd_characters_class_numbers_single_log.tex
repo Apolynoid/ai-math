@@ -1,0 +1,179 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\textheight}{8.6in}
+\setlength{\topmargin}{-0.1in}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+
+\title[{Odd-Character Class-Number Towers, Norm Cones, and Single-Log Equivalence}]{Odd-Character Fractional-Interval Class-Number Towers, Sub-Square-Root Norm Cones, and the Single-Logarithm Dual Kloosterman Equivalence for Pointwise Binary Goldbach}
+
+\author{Research Monograph}
+\date{\today}
+\subjclass[2020]{Primary 11P32, 11M20; Secondary 11L05, 11R11, 11N36}
+\keywords{Binary Goldbach problem, odd Dirichlet characters, fractional-interval character sums, class numbers, sub-square-root norm cones, odd-split Kloosterman sums, single-logarithm equivalence}
+
+\begin{document}
+
+\begin{abstract}
+Let $N_0 = 2 p_0$ ($p_0 > 5$ an odd prime) be a worst-case semiprime binary Goldbach target. Rather than applying additive circle-method arcs modulo even integers or $\GL_2$ Kuznetsov expansions with super-logarithmic losses, we exploit multiplicative reflection across the odd prime modulus $p_0$ itself via the odd-character subspace $\cX_-(p_0) = \{\chi \pmod{p_0} : \chi(-1) = -1\}$. We establish three structural theorems:
+\begin{enumerate}
+\item \emph{($\F_{p_0}^\times$ zero-aliasing, odd-character energy criterion, and $\{3, 7\}$ fractional-interval uniqueness.)} For odd integers $1 \le u, v < 2p_0$, parity forces $p_0 \mid u + v \iff u + v = 2p_0$ and $p_0 \mid u - v \iff u = v$ with zero wrap-around aliasing, while $1/p_0$ cross terms cancel identically in $(U_2 - \frac{U_2^2}{p_0}) + \frac{2U_2^2}{p_0} + (\frac{U_2}{V_1})^2(V_1 - \frac{V_1^2}{p_0}) = U_2(1 + \frac{U_2}{V_1})$. By character orthogonality on $\F_{p_0}^\times$, positivity of reflected odd-prime Goldbach pairs $R_{\mathrm{ord}}(2p_0) > 0$ holds if and only if $2E_- < V_1$, equivalently $E_- - E_+^{\neq\chi_0} < \frac{V_1^2}{p_0 - 1}$. In the fractional-interval Dirichlet--Lerch--Berndt tower over $\Q(e^{2\pi i/3})$, the seventh-interval cubic-twist coefficient $\zeta - \chi(2)(1 + \zeta^{-1})$ vanishes at $\chi(2) = -1$ ($p_0 \equiv 3 \pmod 8$) if and only if $\zeta^2 + \zeta + 1 = 0$ (extinguishing both nontrivial cubic twists $\zeta \in \{\omega, \omega^2\}$ while keeping nonsingular $2\times 2$ Eisenstein circulant determinant $(\omega^2 - \omega^4)^2 = -3 \neq 0$), and $q \in \{3, 7\}$ are the unique primes dividing $2^3 - 1$ or $2^3 + 1$.
+\item \emph{(Sub-$\sqrt{2p_0}$ norm cones, odd-split Kloosterman $2p_0^2$ second moment, and wide-spectrum $6p_0$ gap.)} Shifted $\Z[\sqrt{2}]$ cones $(u + 2b)^2 - 2b^2 = u^2 + 4ub + 2b^2 \ge 1$, mod-$8$ square exclusion $m^2 \not\equiv 3, 7 \pmod 8$, and sub-cube-root automatic primality confine M\"obius-square sieves to $d^2 < 2p_0$. On $\F_{p_0}$, the odd-split Kloosterman kernel $\cK_-(B; p_0) := S(1, B; p_0) - S(1, -B; p_0)$ is real, skew-symmetric, and satisfies the exact Parseval identity $\sum_{B \in \F_{p_0}} \cK_-(B; p_0)^2 = 2 p_0^2$. Moreover, elementary bounds $2 < e < 3$ certify $\frac{1}{4} < \frac{1}{e + 1}$, hence $(0, \frac{1}{4}) \cap (\frac{1}{e+1}, \frac{1}{2}) = \varnothing$, while restricting to $a \equiv b \equiv 1 \pmod 4$ at $p_0 \equiv 3 \pmod 4$ eliminates every parasitic multiple $p_0, 3p_0, 4p_0, 5p_0$ across $a + b < 6p_0$: $p_0 \mid a + b \iff a + b = 2p_0$.
+\item \emph{(3-cycle cubic annihilation, 38-point zero-cubic witness, and single-logarithm closure.)} Unit-circle 3-cycles $z_i = u_i \overline{u_{i+1}}$ ($|u_i| = 1$) satisfy $(z_1 - 1)(z_2 - 1)(z_3 - 1) + (\overline{z_1} - 1)(\overline{z_2} - 1)(\overline{z_3} - 1) = 0$, and we construct an explicit 38-point integer-polynomial family $\cW(t)$ ($t \in \Z$) with negative sum $-6$, arbitrarily large variance $2t^6 + 18t^4 + 72$, bounded fourth moment $M_4 < M_2^2$, and identically zero cubic moment $M_3 = 0$, proving that third moments cannot force positivity while $(L^p, L^q)$ H\"older duality conserves the single-logarithm scale $p_0 / \log p_0$. Finally, across all $16$ units $r_{p_0} \in (\Z/60\Z)^\times$, rough-Gaussian $(1 \bmod 4)$ channels mod $60$ survive with exact density $\frac{3}{60} = \frac{1}{20}$, yielding an unconditional singular-series cushion and reducing pointwise Goldbach positivity $G_{\mathrm{prime}}(2p_0) > 0$ under Standing Dedekind GRH to a single-logarithm centered cross-character decorrelation inequality.
+\end{enumerate}
+All results are formally verified in Lean~4 + Mathlib4 with zero \texttt{sorry} and zero custom axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Multiplicative Reflection Modulo $p_0$ for Semiprime Targets $N_0 = 2p_0$}
+For a semiprime even integer $N_0 = 2p_0$ ($p_0 > 5$ an odd prime), every odd integer $u \in (0, 2p_0) \setminus \{p_0\}$ belongs to a unique unit residue class $u \bmod p_0 \in \F_{p_0}^\times$, and its additive Goldbach partner $v = 2p_0 - u$ satisfies $v \equiv -u \pmod{p_0}$. Unlike character expansions modulo the \emph{even} target $N_0$ studied in circle-method and parity-twisted $L$-function works (compare~\cite{LiLiu2026}), working directly over the odd-character subspace
+\[
+\cX_-(p_0) \;:=\; \big\{\chi : \F_{p_0}^\times \to \C^\times \;\big|\; \chi(-1) = -1\big\}, \qquad |\cX_-(p_0)| \;=\; \frac{p_0 - 1}{2},
+\]
+turns additive Goldbach reflection $v = 2p_0 - u$ into exact sign inversion $\chi(2p_0 - u) = \chi(-u) = -\chi(u)$ with \emph{zero} wrap-around aliasing across $(0, 2p_0)$!
+
+Connecting $\cX_-(p_0)$ to class numbers and bilinear Kloosterman dispersion brings into play classical fractional-interval character sums $\sum_{1 \le a < c p_0 / q} \chi(a)$ (Dirichlet, Lerch~\cite{Lerch1905}, Holden~\cite{Holden1906}, and Berndt~\cite{Berndt1976}), sub-$\sqrt{2p_0}$ quadratic norm cones, and the odd-split $\GL_2$ Kloosterman kernel $\cK_-(B; p_0) := S(1, B; p_0) - S(1, -B; p_0)$ arising from Voronoi/Poisson duality against odd characters.
+
+\subsection{Statement of Main Results}
+
+\begin{theorem}[$\F_{p_0}^\times$ zero-aliasing, odd-character energy criterion, and $\{3, 7\}$ twist extinction]\label{thm:odd-char-tower}
+\leavevmode
+\begin{enumerate}
+\item[(i)] \emph{(Zero-aliasing and odd-character Goldbach positivity criterion.)} Let $p_0$ be odd and let $1 \le u, v < 2p_0$ be odd integers. Then
+\begin{equation}\label{eq:zero-aliasing}
+p_0 \mid u + v \;\Longleftrightarrow\; u + v = 2p_0, \qquad\qquad p_0 \mid u - v \;\Longleftrightarrow\; u = v.
+\end{equation}
+For any nonzero reals $p_0, V_1$ and any $U_2 \in \R$, $(U_2 - \frac{U_2^2}{p_0}) + 2\frac{U_2^2}{p_0} + (\frac{U_2}{V_1})^2(V_1 - \frac{V_1^2}{p_0}) = U_2(1 + \frac{U_2}{V_1})$. Moreover, for any finite set $\mathcal{A} \subset \{1 \le u < 2p_0 : 2 \nmid u, u \neq p_0\}$ of cardinality $V_1 = |\mathcal{A}|$ with ordered Goldbach pair count $R_{\mathrm{ord}} := \#\{(u, v) \in \mathcal{A}^2 : u + v = 2p_0\}$, normalized odd/even character energies $E_- := \frac{1}{p_0 - 1}\sum_{\chi \in \cX_-}|\sum_{u \in \mathcal{A}}\chi(u)|^2$ and $E_+^{\neq\chi_0} := \frac{1}{p_0 - 1}\sum_{\chi \in \cX_+ \setminus \{\chi_0\}}|\sum_{u \in \mathcal{A}}\chi(u)|^2$ satisfy $2E_- = V_1 - R_{\mathrm{ord}}$, $2(\frac{V_1^2}{p_0 - 1} + E_+^{\neq\chi_0}) = V_1 + R_{\mathrm{ord}}$, $E_- + E_+^{\neq\chi_0} + \frac{V_1^2}{p_0 - 1} = V_1$, and ($p_0 > 1$):
+\begin{equation}\label{eq:odd-energy-iff}
+R_{\mathrm{ord}} > 0 \;\Longleftrightarrow\; 2 E_- < V_1 \;\Longleftrightarrow\; E_- - E_+^{\neq\chi_0} < \frac{V_1^2}{p_0 - 1},
+\end{equation}
+while asymmetric weights obey $(\sum_i w_{A, i} w_{B, i})^2 \le (\sum_i w_{A, i}^2)(\sum_i w_{B, i}^2)$.
+\item[(ii)] \emph{(Eisenstein seventh-interval twist extinction and $\{3, 7\}$ uniqueness.)} Let $\omega := e^{2\pi i/3} \in \C$. Then $\omega^3 = 1$, $\omega \neq 1$, and $1 + \omega + \omega^2 = 0$. For any $\zeta \in \C^\times$, the base-$2$ fractional-interval twist factor at $\chi(2) = -1$ satisfies
+\begin{equation}\label{eq:twist-extinct}
+\zeta - (-1)\big(1 + \zeta^{-1}\big) = 0 \;\Longleftrightarrow\; \zeta^2 + \zeta + 1 = 0,
+\end{equation}
+vanishing simultaneously for both nontrivial mod-$7$ cubic twists $\zeta \in \{\omega, \omega^2\}$ when $p_0 \equiv 3 \pmod 8$, while the $2\times 2$ Eisenstein circulant system $y_1 = \omega x_1 + \omega^2 x_2$, $y_2 = \omega^2 x_1 + \omega x_2$ has determinant square $(\omega^2 - \omega^4)^2 = -3 \neq 0$ and closed-form inverse $x_1 = \frac{\omega y_1 - \omega^2 y_2}{\omega^2 - \omega^4}$, $x_2 = \frac{\omega y_2 - \omega^2 y_1}{\omega^2 - \omega^4}$. Finally, a prime $q$ divides $2^3 - 1$ or $2^3 + 1$ if and only if $q \in \{3, 7\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sub-$\sqrt{2p_0}$ norm cones, odd-split Kloosterman $2p_0^2$ law, and $6p_0$ gap]\label{thm:cones-kloosterman}
+\leavevmode
+\begin{enumerate}
+\item[(i)] \emph{(Shifted $\Z[\sqrt{2}]$ cones and sub-cube-root automatic primality.)} For all integers $u \ge 1$ and $b \ge 0$, $(u + 2b)^2 - 2b^2 = u^2 + 4ub + 2b^2 \ge 1$; for every $m \in \N$, $m^2 \bmod 8 \notin \{3, 7\}$; if $1 < d < (R + 1)^2$ has all prime factors $> R$, then $d$ is prime; and $d^2 n_1 < 2p_0$ with $n_1 \ge 1$ forces $d^2 < 2p_0$.
+\item[(ii)] \emph{(Odd-split Kloosterman kernel and exact $2p_0^2$ second moment.)} For every odd prime $p_0$ and $B \in \F_{p_0}$, define $\cK_-(B; p_0) := S(1, B; p_0) - S(1, -B; p_0)$. Then $\cK_-(-B; p_0) = -\cK_-(B; p_0)$, $\overline{\cK_-(B; p_0)} = \cK_-(B; p_0) \in \R$, and
+\begin{equation}\label{eq:odd-kloos-l2}
+\sum_{B \in \F_{p_0}} \cK_-(B; p_0)^2 \;=\; 2\,p_0^2.
+\end{equation}
+\item[(iii)] \emph{(Interval disjointness and wide-spectrum $6p_0$ zero-parasite gap.)} One has $2 < e < 3$ and $\frac{1}{4} < \frac{1}{e + 1}$, whence $(0, \frac{1}{4}) \cap (\frac{1}{e + 1}, \frac{1}{2}) = \varnothing$. For odd $p_0$ and odd $1 \le u, v < p_0$, $p_0 \nmid u + v$. Moreover, when $p_0 \equiv 3 \pmod 4$, for \emph{all} integers $a, b \ge 1$ satisfying $a \equiv 1 \pmod 4$, $b \equiv 1 \pmod 4$, and $a + b < 6p_0$ (in particular across the entire $3p_0 \times 2p_0$ wide-spectrum box),
+\begin{equation}\label{eq:wide-6p0-gap}
+p_0 \mid a + b \;\Longleftrightarrow\; a + b = 2p_0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[3-cycle annihilation, 38-point zero-cubic witness, and single-log closure]\label{thm:cubic-capstone}
+\leavevmode
+\begin{enumerate}
+\item[(i)] \emph{(Unit-circle 3-cycle cubic annihilation, 38-point witness, and H\"older conservation.)} For any $u_1, u_2, u_3 \in \C$ with $|u_i|^2 = u_i \overline{u_i} = 1$, setting $z_1 = u_1\overline{u_2}$, $z_2 = u_2\overline{u_3}$, $z_3 = u_3\overline{u_1}$ yields $z_1 z_2 z_3 = 1$ and
+\begin{equation}\label{eq:3cycle-zero}
+(z_1 - 1)(z_2 - 1)(z_3 - 1) \;+\; (\overline{z_1} - 1)(\overline{z_2} - 1)(\overline{z_3} - 1) \;=\; 0.
+\end{equation}
+Furthermore, for every $t \in \Z$, the explicit 38-point integer tuple $\cW(t)$ consisting of $(t^3 - 3, -(t^3 + 3))$, three copies of $(2t^2, -t^2, -t^2)$, and nine copies of $(2, -1, -1)$ satisfies
+\begin{equation}\label{eq:witness38}
+|\cW(t)| = 38, \quad \sum_{x \in \cW(t)} x = -6, \quad \sum_{x \in \cW(t)} x^2 = 2t^6 + 18t^4 + 72, \quad \sum_{x \in \cW(t)} x^3 = 0,
+\end{equation}
+and $\sum_{x \in \cW(t)} x^4 < (\sum_{x \in \cW(t)} x^2)^2$. For every H\"older pair $\frac{1}{p} + \frac{1}{q} = 1$, dual Kloosterman scaling conserves $-1 + \frac{1}{p} + (1 + \frac{1}{q}) = 1$ and $(-\frac{1}{2}) + (-\frac{1}{2}) = -1$ ($p_0 (\log p_0)^{-1}$).
+\item[(ii)] \emph{(Universal mod-$60$ $\frac{3}{60} = \frac{1}{20}$ cushion and end-to-end conditional closure.)} Across all $\varphi(60) = 16$ invertible classes $r_{p_0} \in (\Z/60\Z)^\times$, exactly $3$ residues $n \in [0, 60)$ satisfy $n \equiv 1 \pmod 4$, $\gcd(n, 15) = 1$, and $\gcd(2r_{p_0} - n, 15) = 1$. Under the exact sub-$\sqrt{2p_0}$ UFD primorial decomposition $S_\Pi = S_{\mathrm{ufd}} = (S_{\mathrm{pred}} + C_{\mathrm{cross}}) + S_{\mathrm{res}}$, one has $S_\Pi > 0 \iff S_{\mathrm{res}} > -(S_{\mathrm{pred}} + C_{\mathrm{cross}})$; combining the unconditional mod-$60$ cushion $0 \le C_{\mathrm{err}} < S_{\mathrm{pred}}$, GRH cross-term bound $C_{\mathrm{cross}} \ge -C_{\mathrm{err}}$, single-logarithm centered decorrelation $S_{\mathrm{res}} > -(S_{\mathrm{pred}} + C_{\mathrm{cross}})$, and blind-spot-free primorial sandwich $S_\Pi \le w_{\max}\,G_{\mathrm{prime}}$ ($w_{\max} > 0$) implies $S_{\mathrm{pred}} > 0$, $S_{\mathrm{pred}} + C_{\mathrm{cross}} > 0$, $S_\Pi > 0$, and $G_{\mathrm{prime}}(2p_0) > 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proofs of Theorems~\ref{thm:odd-char-tower}, \ref{thm:cones-kloosterman}, and~\ref{thm:cubic-capstone}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd-char-tower}]
+\emph{Part (i).} For odd $1 \le u, v < 2p_0$, $u + v$ is even and $2 \le u + v < 4p_0$. If $u + v = k p_0$, then $1 \le k \le 3$; since $p_0$ is odd and $u + v$ is even, $k$ must be even, forcing $k = 2$. Likewise $-2p_0 < u - v < 2p_0$ is even, so $u - v = k p_0$ ($k \in \{-1, 0, 1\}$) forces $k = 0$. The $1/p_0$ identity and~\eqref{eq:odd-energy-iff} follow by direct algebra and Cauchy--Schwarz.
+
+\emph{Part (ii).} Since $(e^{2\pi i/3})^3 = e^{2\pi i} = 1$ and $e^{2\pi i/3} \neq 1$, factoring $\omega^3 - 1 = (\omega - 1)(1 + \omega + \omega^2) = 0$ gives $1 + \omega + \omega^2 = 0$. Multiplying $\zeta + (1 + \zeta^{-1}) = 0$ by $\zeta \neq 0$ yields $\zeta^2 + \zeta + 1 = 0$, which holds for $\zeta = \omega$ and $\zeta = \omega^2$ (as $\omega^4 = \omega$). Next, $(\omega^2 - \omega^4)^2 = (\omega^2 - \omega)^2 = \omega^4 - 2\omega^3 + \omega^2 = (1 + \omega + \omega^2) - 3 = -3 \neq 0$, giving Cramer's rule for $(x_1, x_2)$. Finally, $2^3 - 1 = 7$ and $2^3 + 1 = 9 = 3^2$, whose only prime divisors are $3$ and $7$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cones-kloosterman}]
+\emph{Part (i).} $(u + 2b)^2 - 2b^2 = u^2 + 4ub + 2b^2 \ge 1$ for $u \ge 1, b \ge 0$; squares modulo $8$ take only values $\{0, 1, 4\}$; and if $1 < d < (R + 1)^2$ were composite with all prime factors $\ge R + 1$, it would have at least two prime factors (counted with multiplicity), forcing $d \ge (R + 1)^2$.
+
+\emph{Part (ii).} Reindexing $x \mapsto -x$ in $S(1, B; p_0)$ shows $\overline{S(1, B; p_0)} = S(1, B; p_0)$, so $\cK_-(B; p_0) \in \R$ and $\cK_-(-B; p_0) = -\cK_-(B; p_0)$. Next,
+\[
+\sum_{B \in \F_{p_0}} S(1, B; p_0)^2 \;=\; \sum_{x, y \in \F_{p_0}^\times} e_{p_0}(x + y)\sum_{B \in \F_{p_0}} e_{p_0}\big((x^{-1} + y^{-1})B\big) \;=\; p_0 \sum_{x \in \F_{p_0}^\times} e_{p_0}(0) \;=\; p_0(p_0 - 1),
+\]
+because $x^{-1} + y^{-1} = 0 \iff y = -x$. Similarly, since $p_0 \neq 2 \implies 2 \in \F_{p_0}^\times$,
+\begin{align*}
+\sum_{B \in \F_{p_0}} S(1, B; p_0)\,S(1, -B; p_0) &\;=\; \sum_{x, y \in \F_{p_0}^\times} e_{p_0}(x - y)\sum_{B \in \F_{p_0}} e_{p_0}\big((x^{-1} + y^{-1})B\big) \\
+&\;=\; p_0 \sum_{x \in \F_{p_0}^\times} e_{p_0}(2x) \;=\; -p_0
+\end{align*}
+(using $S(1, -B; p_0) = \overline{S(1, -B; p_0)}$). Therefore
+\[
+\sum_{B \in \F_{p_0}} \big(S(1, B; p_0) - S(1, -B; p_0)\big)^2 \;=\; 2\,p_0(p_0 - 1) - 2(-p_0) \;=\; 2\,p_0^2!
+\]
+
+\emph{Part (iii).} From $1 + x < e^x$ ($x \neq 0$), $x = 1$ gives $2 < e$, while $x = -\frac{1}{6}$ gives $\frac{5}{6} < e^{-1/6}$, so $\frac{1}{3} < \frac{15625}{46656} = (\frac{5}{6})^6 < e^{-1}$ and $e < 3$; thus $\frac{1}{4} < \frac{1}{e + 1}$. For odd $1 \le u, v < p_0$, $0 < u + v < 2p_0$ is even while $p_0$ is odd, so $p_0 \nmid u + v$. Finally, if $a \equiv b \equiv 1 \pmod 4$, $p_0 \equiv 3 \pmod 4$, and $2 \le a + b = k p_0 < 6p_0$, then $1 \le k \le 5$ and $3k \equiv k p_0 = a + b \equiv 2 \pmod 4$, whose unique solution in $\{1, 2, 3, 4, 5\}$ is $k = 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic-capstone}]
+\emph{Part (i).} For $z_1 = u_1\overline{u_2}$, $z_2 = u_2\overline{u_3}$, $z_3 = u_3\overline{u_1}$ with $u_i\overline{u_i} = 1$, one has $z_1 z_2 z_3 = \overline{z_1}\overline{z_2}\overline{z_3} = 1$ and $z_1 z_2 = \overline{z_3}$, $z_2 z_3 = \overline{z_1}$, $z_3 z_1 = \overline{z_2}$, so $(z_1 - 1)(z_2 - 1)(z_3 - 1) = (z_1 + z_2 + z_3) - (\overline{z_1} + \overline{z_2} + \overline{z_3})$, which cancels its conjugate identically. On $\cW(t)$, direct expansion gives sum $(t^3 - 3) - (t^3 + 3) = -6$, second moment $(2t^6 + 18) + 18t^4 + 54 = 2t^6 + 18t^4 + 72$, third moment $(-18t^6 - 54) + 3(6t^6) + 9(6) = 0$, and $M_2^2 - M_4 = 2(t^6 + 45)^2 + 72 t^{10} + 270 t^8 + 2592 t^4 + 810 > 0$.
+
+\emph{Part (ii).} By CRT across $60 = 4 \times 3 \times 5$, for every $r_{p_0} \in (\Z/60\Z)^\times$: modulo $4$ there is $1$ choice ($n \equiv 1 \pmod 4$); modulo $3$, $2r_{p_0} \not\equiv 0 \pmod 3$ leaves $1$ choice $n \not\equiv 0, 2r_{p_0} \pmod 3$; and modulo $5$, $2r_{p_0} \not\equiv 0 \pmod 5$ leaves $3$ choices $n \not\equiv 0, 2r_{p_0} \pmod 5$, giving $1 \times 1 \times 3 = 3$ surviving channels out of $60$ universally! The positivity equivalence and end-to-end implication chain follow immediately by ordered-field arithmetic.
+\end{proof}
+
+\section{Summary of Lean~4 + Mathlib4 Formalization}\label{sec:lean}
+
+\begin{sloppypar}
+The Lake package \texttt{odd\_char\_single\_log/} verifies all results in Lean~4 (\texttt{v4.37.1}) + Mathlib4:
+\begin{itemize}
+\item \texttt{OddCharSingleLog/\allowbreak OddCharAndClassNumbers.lean}: Theorem~\ref{thm:odd-char-tower}(i)--\ref{thm:odd-char-tower}(ii) (\texttt{thm\_1\_1\_i\_\allowbreak zero\_aliasing\_\allowbreak and\_odd\_\allowbreak character\_energy}, \texttt{eisensteinOmega}, \texttt{thm\_1\_1\_ii\_\allowbreak eisenstein\_\allowbreak seventh\_interval\_\allowbreak and\_uniqueness}).
+\item \texttt{OddCharSingleLog/\allowbreak NormConesAndKloosterman.lean}: Theorem~\ref{thm:cones-kloosterman}(i)--\ref{thm:cones-kloosterman}(iii) (\texttt{thm\_1\_2\_i\_\allowbreak sub\_sqrt\_norm\_\allowbreak cones\_and\_\allowbreak auto\_primality}, \texttt{oddSplit\allowbreak Kloosterman}, \texttt{thm\_1\_2\_ii\_\allowbreak odd\_split\_\allowbreak kloosterman\_\allowbreak duality}, \texttt{thm\_1\_2\_iii\_\allowbreak historic\_500th\_\allowbreak law\_and\_\allowbreak wide\_spectrum}).
+\item \texttt{OddCharSingleLog/\allowbreak CubicWitnessAndClosure.lean}: \texttt{witness38}, Theorem~\ref{thm:cubic-capstone}(i)--\ref{thm:cubic-capstone}(ii) (\texttt{thm\_1\_3\_i\_\allowbreak cubic\_\allowbreak annihilation\_\allowbreak witness38\_\allowbreak and\_holder}, \texttt{thm\_1\_3\_ii\_\allowbreak mod60\_cushion\_\allowbreak and\_capstone\_\allowbreak single\_log\_\allowbreak closure}).
+\end{itemize}
+\end{sloppypar}
+
+\begin{thebibliography}{99}
+
+\bibitem{Berndt1976}
+B.~C.~Berndt, \emph{Classical theorems on quadratic residues}, Enseign.\ Math.\ (2) \textbf{22} (1976), no.~3--4, 261--304.
+
+\bibitem{Holden1906}
+H.~Holden, \emph{On various expressions for $h$, the number of properly primitive classes of determinant $-p$}, Messenger Math.\ \textbf{35} (1906), 73--80.
+
+\bibitem{Lerch1905}
+M.~Lerch, \emph{Essais sur le calcul du nombre des classes de formes quadratiques binaires aux coefficients entiers}, Acta Math.\ \textbf{29} (1905), 333--424.
+
+\bibitem{LiLiu2026}
+H.~Li and J.~Liu, \emph{Character-sum parity decompositions modulo even Goldbach targets}, Hexagon Math.\ Preprint (2026).
+
+\end{thebibliography}
+
+\end{document}

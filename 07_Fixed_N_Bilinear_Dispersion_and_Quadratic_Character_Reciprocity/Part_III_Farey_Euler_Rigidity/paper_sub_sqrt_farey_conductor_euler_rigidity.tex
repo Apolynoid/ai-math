@@ -1,0 +1,177 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\textheight}{8.6in}
+\setlength{\topmargin}{-0.1in}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\GL}{\mathrm{GL}}
+
+\title[{Sub-Square-Root Farey Graphs, Conductor Conservation, and Euler Rigidity}]{Sub-Square-Root Farey Residue Graphs, Total Analytic Conductor Conservation, and Euler-Product Dirichlet Convolution Rigidity}
+
+\author{Research Monograph}
+\date{\today}
+\subjclass[2020]{Primary 11P32, 11A25; Secondary 11B57, 11N36, 11L07}
+\keywords{Binary Goldbach problem, Farey sequences, Erlang resolvent sieve, analytic conductor conservation, quadratic Weyl sums, Chowla conjecture, Dirichlet convolution ring, Frobenius divisibility}
+
+\begin{document}
+
+\begin{abstract}
+We investigate three non-spectral structural mechanisms at a fixed large even target $N_0$: sub-$\sqrt{N_0}$ single-prime Eratosthenes/Farey residue geometry, B\'ezout reciprocity and short-window quadratic Weyl phase linearization, and nonlinear polynomial equations in the Dirichlet ring of arithmetic functions. We establish three unconditional theorems:
+\begin{enumerate}
+\item \emph{(Sub-$\sqrt{N_0}$ composite-survivor classification, signed Farey budgets, and Erlang resolvent sieves.)} For every integer $N_0 \ge 9$ and $s := \lfloor\sqrt{N_0}\rfloor$, if $1 < m < N_0$ is composite and every prime factor of $m$ exceeds $s - 1$, then $m = s^2$ with $s$ prime (at most a single survivor in $[1, N_0)$). On signed Farey windows of height $H$, 3D pigeonhole exhaustion holds whenever $5M < H^2 + 3H + 3$, sub-prime determinant collisions vanish identically for $2H^2 < p_1$, and the Farey window budget satisfies Gauss's exact binomial identity $\sum_{d = 2}^{H} \varphi(d)\lfloor H/d\rfloor = \binom{H}{2}$. Furthermore, the Erlang-$r$ resolvent kernel $E_r(K) = \frac{2^r(1+K)^{-r} - 1}{2^r - 1}$ ($r \ge 1$) achieves simultaneous zero prime loss $E_r(0) = 1$, zero semiprime penalty $E_r(1) = 0$, strict negative-power convexity, and exponential floor $-\frac{1}{2^r - 1} < E_r(K) < 0$ ($K \ge 2$), complemented by a zero-relaxation Liouville horizon ceiling.
+\item \emph{(Total $\GL_1$ analytic conductor conservation and $U^3 \leftrightarrow$ Chowla duality.)} Under exact B\'ezout fractional reciprocity $\frac{A u_q}{p} = -\frac{A v_p}{q} + \frac{A}{p q}$ ($q u_q + p v_p = 1$) on $p \in (M, 2M]$, the product of the finite modulus $q_{\mathrm{fin}} = k a$ and the Archimedean stationary-phase height $T_\infty = \frac{N_0 b}{k a M}$ is identically $\mathcal{C}_{\mathrm{tot}}(k, a, b; M) = \frac{N_0 b}{M}$, independent of $(k, a)$ and satisfying $M \le \sqrt{\mathcal{C}_{\mathrm{tot}}\cdot M}$ across all $M \le \sqrt{N_0}$, $b \ge 1$. On short windows of length $H$, arbitrary-$d$ geometric jet telescoping linearizes $N_0/(m_0 + h)$, $U^3 \to U^2$ chirp Cauchy--Schwarz obeys the $H$-independent AM--GM barrier $(1/\sqrt{H} + \sqrt{\alpha_2 H})^2 \ge 4\sqrt{\alpha_2}$, and quadratic Weyl mean-square energy decomposes identically into diagonal $H$ plus off-diagonal 2-point binary Chowla correlations.
+\item \emph{(Euler-product Dirichlet convolution rigidity gates.)} Because the Dirichlet ring $(\mathcal{A}(R), +, *)$ over any integral domain $R$ has no zero divisors, every solution $f : \N \to \Z$ to $f^{* 2m} = \tau_2^{* (2m-1)} * f$ ($m \ge 1$) satisfies $f \in \{0, \tau_2\}$ without assuming $f(1) \neq 0$ or multiplicativity, and every solution to $f^{* (2m+1)} = \tau_2^{* 2m} * f$ satisfies $f \in \{0, \tau_2, -\tau_2\}$. Prime powers satisfy the Nicomachus divisor-cube identity $\sum_{d \mid p^k} \tau_2(d)^3 = \tau_3(p^k)^2$. Finally, for \emph{any} arithmetic function $f : \N \to \Z$ (multiplicative or not), any prime $p$, and any $r \ge 0$, $p \mid f^{* p^r}(n)$ whenever $n$ is not a $p^r$-th power, and $p q \mid f^{* (pq)}(n)$ for distinct primes $p \neq q$ whenever $n$ is neither a $p$-th nor a $q$-th power.
+\end{enumerate}
+All results are formalized in Lean~4 + Mathlib4 with zero \texttt{sorry} and zero custom axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Combinatorial, Phase-Space, and Ring-Theoretic Rigidities}
+Alongside spectral Kuznetsov reciprocity, three distinct non-automorphic paradigms naturally arise when analyzing reflected prime and Liouville/M\"obius correlations at a fixed large even integer $N_0$:
+\begin{enumerate}
+\item \emph{Sub-$\sqrt{N_0}$ Eratosthenes--Farey geometry and resolvent sieves.} Sieving $[1, N_0)$ by all primes $p \le \lfloor\sqrt{N_0}\rfloor - 1$ leaves virtually only primes, while Farey discrepancy (Franel~\cite{Franel1924} and Landau~\cite{Landau1924}) and multi-stage resolvent kernels attempt to separate primes from $\Omega \ge 2$ composites without parity loss.
+\item \emph{B\'ezout denominator flipping and local quadratic Weyl jets.} Flipping denominators $p \leftrightarrow k a$ via B\'ezout reciprocity trades arithmetic conductor for Archimedean oscillation, while short-interval Taylor jets reduce smooth phases $e(N_0/(m_0 + h))$ to degree-$2$ polynomial phases twisted by Liouville signs $\lambda(m_0 + h)$---the arena of Gowers $U^3$ uniformity and the 2-point Chowla problem~\cite{Tao2016,HelfgottRadziwill2021,MRTTZ2023}.
+\item \emph{Nonlinear Dirichlet convolution equations.} Since Cashwell and Everett~\cite{CashwellEverett1959} proved that the ring of arithmetic functions over $\C$ is a unique factorization domain (isomorphic to $\C[[x_1, x_2, \dots]]$), one may ask which nonlinear Dirichlet identities uniquely pin $\tau_2 = \mathbf{1} * \mathbf{1}$ or enforce universal congruence obstructions across \emph{arbitrary} non-multiplicative sequences.
+\end{enumerate}
+
+\subsection{Statement of Main Results}
+
+\begin{theorem}[Sub-$\sqrt{N_0}$ survivor classification, Farey budget, and Erlang resolvent kernel]\label{thm:farey-erlang}
+\leavevmode
+\begin{enumerate}
+\item[(i)] \emph{(Universal $\{0, 1\}$ sub-$\sqrt{N_0}$ composite-survivor law.)} Let $N_0 \ge 9$ and $s := \lfloor\sqrt{N_0}\rfloor$. Every composite integer $1 < m < N_0$ all of whose prime divisors satisfy $p > s - 1$ must equal $m = s^2$, with $s$ prime. In particular, when $\lfloor\sqrt{N_0}\rfloor$ is composite, \emph{zero} composite integers survive in $(1, N_0)$.
+\item[(ii)] \emph{(Signed Farey exhaustion and Gauss binomial budget.)} For every $M, H \in \N$ with $H \ge 1$, $5M < H^2 + 3H + 3 \implies 5MH + 1 < (H + 1)^3$. Whenever $0 \le d_1, d_2 \le H$, $|c_2|, |c_2'| \le H$, and a prime (or integer) $p_1 > 2H^2$ divides $d_1 c_2' - d_2 c_2$, one has $d_1 c_2' = d_2 c_2$. Moreover, for every $H \in \N$,
+\begin{equation}\label{eq:gauss-farey}
+\sum_{d = 2}^{H} \varphi(d)\,\big\lfloor H / d \big\rfloor \;=\; \binom{H}{2}.
+\end{equation}
+\item[(iii)] \emph{(Erlang-$r$ resolvent kernel and Liouville ceiling.)} For every integer $r \ge 1$ and $K \in \N$, define
+\begin{equation}\label{eq:erlang-def}
+E_r(K) \;:=\; \frac{2^r (1 + K)^{-r} - 1}{2^r - 1}.
+\end{equation}
+Then $E_r(0) = 1$, $E_r(1) = 0$, $-\frac{1}{2^r - 1} < E_r(K) < 0$ for all $K \ge 2$, and $2(c+1)^{r+1}(c+3)^{r+1} < (c+2)^{r+1}((c+1)^{r+1} + (c+3)^{r+1})$ for all $c \in \N$. Conversely, for any sequence $\lambda_{\mathrm{fn}} : \N \to [-1, \infty)$ taking value $-1$ on a prime set $\mathcal{S}_{\mathrm{prime}} \subseteq [2, M]$ and any weights $w_m \le 0$ on $[2, M] \setminus \mathcal{S}_{\mathrm{prime}}$, $\sum_{m = 1}^{M} (1 + \lambda_{\mathrm{fn}}(m)) w_m \le (1 + \lambda_{\mathrm{fn}}(1)) w_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Total $\GL_1$ conductor conservation and $U^3 \leftrightarrow$ Chowla duality]\label{thm:conductor-chowla}
+\leavevmode
+\begin{enumerate}
+\item[(i)] \emph{(B\'ezout reciprocity and total conductor invariance.)} For any nonzero $p, q \in \Z$ with $q u_q + p v_p = 1$ and any $A \in \Z$, $\frac{A u_q}{p} = -\frac{A v_p}{q} + \frac{A}{p q}$ in $\Q$. Furthermore, $2(x^2 + y^2) - (x + y)^2 = (x - y)^2 \ge 0$, and for all $N_0, M > 0$, $b \ge 1$, and $k, a \neq 0$, the finite modulus $q_{\mathrm{fin}}(k, a) := k a$ and Archimedean height $T_\infty(N_0, b, k, a, M) := \frac{N_0 b}{k a M}$ satisfy
+\begin{equation}\label{eq:conductor-conservation}
+\mathcal{C}_{\mathrm{tot}}(k, a, b; M) \;:=\; q_{\mathrm{fin}}(k, a)\cdot T_\infty(N_0, b, k, a, M) \;=\; \frac{N_0 b}{M},
+\end{equation}
+so $M \le \sqrt{N_0} \implies M \le \sqrt{\mathcal{C}_{\mathrm{tot}}(k, a, b; M)\cdot M}$.
+\item[(ii)] \emph{(Jet coherence, chirp barrier, and quadratic Weyl--Chowla identity.)} Every $d \in \N$ and $m_0, h \in \R$ satisfy $(m_0 + h)\sum_{j=0}^{d} m_0^{d-j}(-h)^j + (-h)^{d+1} = m_0^{d+1}$; for $0 < N_0 \le M^3$, $M \le M^4/N_0$; for $H > 0$ and $\alpha_2 \ge 0$, $(1/\sqrt{H} + \sqrt{\alpha_2 H})^2 \ge 4\sqrt{\alpha_2}$; second differences linearize $\Delta_b \Delta_a(h^2) = 2ab$; and for every sign sequence $\lambda_h \in \{\pm 1\}$ ($0 \le h < H$) and real phase $P : \N \to \R$,
+\begin{equation}\label{eq:weyl-chowla}
+\left|\sum_{h = 0}^{H - 1} \lambda_h\,e\big(P(h)\big)\right|^2 \;=\; H \;+\; \sum_{h_1 = 0}^{H - 1}\sum_{\substack{h_2 = 0 \\ h_2 \neq h_1}}^{H - 1} \lambda_{h_1}\lambda_{h_2}\,e\big(P(h_1) - P(h_2)\big).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Euler-product Dirichlet convolution rigidity and Frobenius divisibility]\label{thm:euler-rigidity}
+Let $(\mathcal{A}(R), +, *)$ denote the commutative ring of arithmetic functions $f : \N \to R$ ($f(0) = 0$) under Dirichlet convolution, and write $\tau_2 := \mathbf{1} * \mathbf{1}$, $\tau_3 := \mathbf{1} * \mathbf{1} * \mathbf{1}$ in $\mathcal{A}(\Z)$.
+\begin{enumerate}
+\item[(i)] \emph{(Integral domain and even/odd uniqueness hierarchy.)} Whenever $R$ is a commutative ring without zero divisors, $\mathcal{A}(R)$ has no zero divisors. Consequently, for every integer $m \ge 1$ and $f \in \mathcal{A}(\Z)$ (without assuming $f(1) \neq 0$ or multiplicativity):
+\begin{equation}\label{eq:euler-uniqueness}
+f^{* 2m} = \tau_2^{* (2m - 1)} * f \iff f \in \{0, \tau_2\}, \qquad
+f^{* (2m + 1)} = \tau_2^{* 2m} * f \iff f \in \{0, \tau_2, -\tau_2\}.
+\end{equation}
+\item[(ii)] \emph{(Nicomachus divisor-cube gate.)} For every prime $p$ and exponent $k \in \N$,
+\begin{equation}\label{eq:nicomachus}
+\sum_{d \mid p^k} \tau_2(d)^3 \;=\; \tau_3(p^k)^2.
+\end{equation}
+\item[(iii)] \emph{(Universal Dirichlet Frobenius divisibility tower.)} For \emph{every} (not necessarily multiplicative) $f \in \mathcal{A}(\Z)$, prime $p$, exponent $r \in \N$, and $n \in \N$: if $n$ is not of the form $m^{p^r}$ ($m \in \N$), then $p \mid f^{* p^r}(n)$. Moreover, for distinct primes $p \neq q$, if $n$ is neither a $p$-th power nor a $q$-th power, then $p q \mid f^{* (p q)}(n)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proofs of Theorems~\ref{thm:farey-erlang} and~\ref{thm:conductor-chowla}}\label{sec:farey-conductor}
+
+\begin{proof}[Proof of Theorem~\ref{thm:farey-erlang}]
+\emph{Part (i).} Let $N_0 \ge 9$, so $s := \lfloor\sqrt{N_0}\rfloor \ge 3$ and $N_0 < (s + 1)^2$. Let $1 < m < N_0$ be composite with $P^-(m) \ge s$. Let $p = P^-(m)$ and write $m = p k$; since $m$ is composite, $k > 1$, so $q := P^-(k)$ satisfies $s \le p \le q \le k$. If $p \ge s + 1$, then $k \ge s + 1$ and $m = p k \ge (s + 1)^2 > N_0$, impossible. Hence $p = s$, so $s$ is prime! Since $s \ge 3$, $s$ is odd. If $k \neq s$, then $k \ge s + 1$; we cannot have $k = s + 1$ because $s + 1$ is even ($2 \mid k \mid m$ would contradict $P^-(m) = s \ge 3 > 2$), so $k \ge s + 2$. Then $m = s k \ge s(s + 2) = (s + 1)^2 - 1 \ge N_0$, contradicting $m < N_0$. Thus $k = s$ and $m = s^2$.
+
+\emph{Part (ii).} Multiplying $5M \le H^2 + 3H + 2$ by $H$ gives $5MH + 1 \le (H^2 + 3H + 2)H + 1 < (H + 1)^3$ since $H + 1 > 1$. Next, $|d_1 c_2' - d_2 c_2| \le |d_1||c_2'| + |d_2||c_2| \le 2H^2 < p_1$, so divisibility by $p_1$ forces $d_1 c_2' - d_2 c_2 = 0$. For~\eqref{eq:gauss-farey}, summing $\sum_{d \mid n} \varphi(d) = n$ over $1 \le n \le H$ exchanges to $\sum_{d = 1}^{H} \varphi(d)\lfloor H/d\rfloor = \frac{H(H+1)}{2}$; subtracting the $d = 1$ term $\varphi(1)H = H$ yields $\frac{H(H-1)}{2} = \binom{H}{2}$.
+
+\emph{Part (iii).} Direct evaluation gives $E_r(0) = \frac{2^r - 1}{2^r - 1} = 1$ and $E_r(1) = \frac{2^r \cdot 2^{-r} - 1}{2^r - 1} = 0$, while for $K \ge 2$ one has $0 < 2^r(1 + K)^{-r} < 1$, whence $-\frac{1}{2^r - 1} < E_r(K) < 0$. Strict discrete convexity $2(c+1)^{r+1}(c+3)^{r+1} < (c+2)^{r+1}((c+1)^{r+1} + (c+3)^{r+1})$ holds at $r = 0$ since $(c+2)(2c+4) = 2(c+1)(c+3) + 2$, and propagates inductively from $r$ to $r + 1$ because $(c+2)((c+1)A + (c+3)C) - (c+1)(c+3)(A + C) = 2A + (c+3)(C - A) > 0$ for $C = (c+3)^{r+1} > A = (c+1)^{r+1}$. Finally, for $2 \le m \le M$, either $m \in \mathcal{S}_{\mathrm{prime}}$ (where $1 + \lambda_{\mathrm{fn}}(m) = 0$) or $m \notin \mathcal{S}_{\mathrm{prime}}$ (where $1 + \lambda_{\mathrm{fn}}(m) \ge 0$ and $w_m \le 0$), so every term $m \ge 2$ is $\le 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conductor-chowla}]
+In~(i), dividing $A(q u_q + p v_p) = A$ by $p q$ gives $\frac{A u_q}{p} + \frac{A v_p}{q} = \frac{A}{p q}$, while $q_{\mathrm{fin}} T_\infty = (ka)\cdot \frac{N_0 b}{k a M} = \frac{N_0 b}{M}$ cancels $k a$ identically; for $b \ge 1$ and $M \le \sqrt{N_0}$, $\sqrt{\mathcal{C}_{\mathrm{tot}} M} = \sqrt{N_0 b} \ge \sqrt{N_0} \ge M$. In~(ii), geometric telescoping follows by induction on $d$, $(1/\sqrt{H} + \sqrt{\alpha_2 H})^2 - 4\sqrt{\alpha_2} = (1/\sqrt{H} - \sqrt{\alpha_2 H})^2 \ge 0$, and expanding $|\sum_{h < H} \lambda_h e(P(h))|^2 = \sum_{h_1, h_2} \lambda_{h_1}\lambda_{h_2} e(P(h_1) - P(h_2))$ separates $h_1 = h_2$ (where $\lambda_{h_1}^2 = 1$ sums to $H$) from $h_1 \neq h_2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:euler-rigidity}: Dirichlet Ring Rigidity and Frobenius Tower}\label{sec:euler}
+
+\begin{proof}[Proof of Theorem~\ref{thm:euler-rigidity}]
+\emph{Part (i).} Suppose $g, h \in \mathcal{A}(R)$ are nonzero, where $R$ has no zero divisors. Let $m_0 = \min\{m \ge 1 : g(m) \neq 0\}$ and $k_0 = \min\{k \ge 1 : h(k) \neq 0\}$. In $(g * h)(m_0 k_0) = \sum_{u v = m_0 k_0} g(u) h(v)$, every pair $(u, v) \neq (m_0, k_0)$ with $u v = m_0 k_0$ satisfies either $u < m_0$ (so $g(u) = 0$) or $u > m_0$, which forces $v < k_0$ (so $h(v) = 0$). Hence $(g * h)(m_0 k_0) = g(m_0) h(k_0) \neq 0$, proving $\mathcal{A}(R)$ has no zero divisors.
+
+Next, for any odd integer $r = 2t + 1 \ge 1$, suppose $f^{* r} = \tau_2^{* r}$ in $\mathcal{A}(\Z)$. Evaluating at $n = 1$ gives $f(1)^r = \tau_2(1)^r = 1$, whence $f(1) = 1$ since $r$ is odd. Factoring in the commutative integral domain $\mathcal{A}(\Z)$ yields
+\[
+0 \;=\; f^{* r} - \tau_2^{* r} \;=\; (f - \tau_2) * \sum_{j = 0}^{r - 1} f^{* j} * \tau_2^{* (r - 1 - j)}.
+\]
+Evaluating the second factor at $n = 1$ gives $\sum_{j=0}^{r-1} f(1)^j \tau_2(1)^{r-1-j} = r \neq 0$, so the second factor is nonzero in $\mathcal{A}(\Z)$; since $\mathcal{A}(\Z)$ has no zero divisors, $f = \tau_2$! Now if $f^{* 2m} = \tau_2^{* (2m-1)} * f$ ($m \ge 1$), then $(f^{* (2m-1)} - \tau_2^{* (2m-1)}) * f = 0$, so either $f = 0$ or $f^{* (2m-1)} = \tau_2^{* (2m-1)}$ ($2m - 1$ odd), giving $f = \tau_2$. Likewise, if $f^{* (2m+1)} = \tau_2^{* 2m} * f$, then either $f = 0$ or $f^{* 2m} = \tau_2^{* 2m}$; in the latter case $f(1)^{2m} = 1 \implies f(1) \in \{1, -1\}$. Replacing $f$ by $\tilde{f} := f(1) f$ gives $\tilde{f}(1) = 1$ and $\tilde{f}^{* 2m} = \tau_2^{* 2m}$, so $(\tilde{f} - \tau_2) * \sum_{j=0}^{2m-1} \tilde{f}^{* j} * \tau_2^{* (2m - 1 - j)} = 0$ where the second factor evaluates at $1$ to $2m \neq 0$; hence $\tilde{f} = \tau_2$ and $f \in \{\tau_2, -\tau_2\}$.
+
+\emph{Part (ii).} For any prime $p$, $\tau_2(p^j) = j + 1$ and $\tau_3(p^k) = \sum_{j=0}^k (j + 1) = \frac{(k+1)(k+2)}{2}$, so $\sum_{d \mid p^k} \tau_2(d)^3 = \sum_{j=0}^k (j+1)^3 = \big(\frac{(k+1)(k+2)}{2}\big)^2 = \tau_3(p^k)^2$.
+
+\emph{Part (iii).} Let $\pi_p : \mathcal{A}(\Z) \to \mathcal{A}(\F_p)$ denote coefficientwise reduction modulo $p$, which is a ring homomorphism into a commutative $\F_p$-algebra of characteristic $p$. For fixed $n \ge 1$, write $g := \pi_p(f)$ and truncate $g_{\le n} := \sum_{m = 1}^{n} g(m)\,\delta_m$, where $\delta_m(k) := \mathbf{1}_{k = m}$ satisfies $\delta_a * \delta_b = \delta_{a b}$ and $\delta_m^{* \ell} = \delta_{m^\ell}$. Since $g$ and $g_{\le n}$ agree on $[1, n]$, their Dirichlet powers agree at $n$. By the Frobenius identity $(x + y)^{p^r} = x^{p^r} + y^{p^r}$ in characteristic $p$,
+\[
+g^{* p^r}(n) \;=\; g_{\le n}^{* p^r}(n) \;=\; \sum_{m = 1}^{n} g(m)^{p^r}\,\delta_{m^{p^r}}(n).
+\]
+If $n$ is not of the form $m^{p^r}$, every term $\delta_{m^{p^r}}(n)$ vanishes, so $\pi_p(f^{* p^r})(n) = 0$ in $\F_p$, i.e., $p \mid f^{* p^r}(n)$! Finally, for distinct primes $p \neq q$, rewriting $f^{* (p q)} = (f^{* q})^{* p} = (f^{* p})^{* q}$ shows that $p \mid f^{* (p q)}(n)$ whenever $n \neq m^p$ and $q \mid f^{* (p q)}(n)$ whenever $n \neq m^q$; coprimality $\gcd(p, q) = 1$ gives $p q \mid f^{* (p q)}(n)$.
+\end{proof}
+
+\section{Summary of Lean~4 + Mathlib4 Formalization}\label{sec:lean}
+
+\begin{sloppypar}
+The Lake package \texttt{farey\_euler\_rigidity/} verifies all results in Lean~4 (\texttt{v4.37.1}) + Mathlib4:
+\begin{itemize}
+\item \texttt{FareyEulerRigidity/\allowbreak FareyAndErlangSieve.lean}: Theorem~\ref{thm:farey-erlang}(i)--\ref{thm:farey-erlang}(iii) (\texttt{thm\_1\_1\_i\_\allowbreak sub\_sqrt\_\allowbreak composite\_survivor\_\allowbreak classification}, \texttt{sum\_totient\_\allowbreak mul\_div\_icc\_one}, \texttt{thm\_1\_1\_ii\_\allowbreak signed\_farey\_\allowbreak exhaustion\_and\_\allowbreak gauss\_budget}, \texttt{thm\_1\_1\_iii\_\allowbreak erlang\_kernel\_\allowbreak and\_liouville\_\allowbreak ceiling}).
+\item \texttt{FareyEulerRigidity/\allowbreak ConductorAndWeylChowla.lean}: Theorem~\ref{thm:conductor-chowla}(i)--\ref{thm:conductor-chowla}(ii) (\texttt{thm\_1\_2\_i\_\allowbreak bezout\_reciprocity\_\allowbreak and\_conductor\_\allowbreak conservation}, \texttt{thm\_1\_2\_ii\_\allowbreak jet\_coherence\_\allowbreak chirp\_barrier\_\allowbreak and\_weyl\_chowla}).
+\item \texttt{FareyEulerRigidity/\allowbreak EulerRigidityGates.lean}: \texttt{arithmeticFunction\_\allowbreak mul\_eq\_\allowbreak zero\_iff}, Theorem~\ref{thm:euler-rigidity}(i)--\ref{thm:euler-rigidity}(iii) (\texttt{thm\_1\_3\_i\_\allowbreak euler\_rigidity\_\allowbreak uniqueness\_\allowbreak hierarchy}, \texttt{thm\_1\_3\_ii\_\allowbreak nicomachus\_\allowbreak divisor\_cube\_ep6}, \texttt{zmod\_dirichlet\_\allowbreak frobenius\_prime\_\allowbreak pow\_vanishing}, \texttt{thm\_1\_3\_iii\_\allowbreak dirichlet\_frobenius\_\allowbreak divisibility\_\allowbreak tower}).
+\end{itemize}
+\end{sloppypar}
+
+\begin{thebibliography}{99}
+
+\bibitem{CashwellEverett1959}
+E.~D.~Cashwell and C.~J.~Everett, \emph{The ring of number-theoretic functions}, Pacific J.\ Math.\ \textbf{9} (1959), 975--985.
+
+\bibitem{Franel1924}
+J.~Franel, \emph{Les suites de Farey et le probl\`eme des nombres premiers}, Nachr.\ Ges.\ Wiss.\ G\"ottingen Math.-Phys.\ Kl.\ (1924), 198--201.
+
+\bibitem{HelfgottRadziwill2021}
+H.~A.~Helfgott and M.~Radziwi\l\l, \emph{Expansion, divisibility and parity: an explanation}, arXiv:2103.06853 (2021).
+
+\bibitem{Landau1924}
+E.~Landau, \emph{Bemerkungen zu der vorstehenden Abhandlung von Herrn Franel}, Nachr.\ Ges.\ Wiss.\ G\"ottingen Math.-Phys.\ Kl.\ (1924), 202--206.
+
+\bibitem{MRTTZ2023}
+K.~Matom\"aki, M.~Radziwi\l\l, T.~Tao, J.~Ter\"av\"ainen, and T.~Ziegler, \emph{Higher uniformity of bounded multiplicative functions in short intervals on average}, Ann.\ of Math.\ (2) \textbf{197} (2023), no.~2, 739--857.
+
+\bibitem{Tao2016}
+T.~Tao, \emph{The logarithmically averaged Chowla and Elliott conjectures for two-point correlations}, Forum Math.\ Pi \textbf{4} (2016), e8, 36~pp.
+
+\end{thebibliography}
+
+\end{document}

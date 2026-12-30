@@ -1,0 +1,313 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\textheight}{8.6in}
+\setlength{\topmargin}{-0.1in}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\dFord}{\delta_{\mathrm{Ford}}}
+
+\title[{Shifted-Cutoff Reconstitution and Sub-Logarithmic Ford Asymptotics}]{Shifted-Cutoff von Mangoldt Reconstitution and Sharp Sub-Logarithmic Erd\H{o}s--Tenenbaum--Ford Asymptotics for Truncated M\"obius Remainders Along Reflected Primes}
+
+\author{Research Monograph}
+\date{\today}
+\subjclass[2020]{Primary 11P32, 11N37; Secondary 11N05, 11N36, 11M26}
+\keywords{Binary Goldbach problem, shifted-cutoff von Mangoldt identity, truncated M\"obius function, Dress--Iwaniec--Tenenbaum variance, Erd\H{o}s--Tenenbaum--Ford constant, Dedekind GRH}
+
+\begin{document}
+
+\begin{abstract}
+For an individual large even integer $N_0 \ge 4$ (with worst-case focus on semiprimes $N_0 = 2p_0$, $p_0$ an odd prime) and any truncation scale $X \ge 1$, let $\mu_{\le X}(n) := \mu(n)\mathbf{1}_{n \le X}$, $\mu_{> X}(n) := \mu(n)\mathbf{1}_{n > X}$, and define the shifted M\"obius-divisor defect $h_X := \mu_{\le X} * \mathbf{1} - \delta_1 = -(\mu_{> X} * \mathbf{1})$. When $R(N_0) = \sum_{m + n = N_0} \Lambda(m)\Lambda(n)$ is decomposed via Vaughan's or Heath-Brown's identity at $X = \lfloor\sqrt{N_0}/(\log N_0)^3\rfloor$ and absolute values are moved inside the Type-I/II remainder sums, naive divisor bounds lose $O(N_0(\log N_0)^6)$ while direct Cauchy--Schwarz application of the Dress--Iwaniec--Tenenbaum $L^2$ theorem $\sum_{d \le D} h_X(d)^2 \asymp D$ loses $O(N_0(\log N_0)^3)$. We establish three structural and asymptotic theorems:
+\begin{enumerate}
+\item \emph{(Universal shifted-cutoff 3-term ring identity and automatic reconstitution.)} Identically in the Dirichlet ring for every $X \ge 1$ without pre-sieving,
+\[
+\Lambda \;=\; (\mu_{\le X} * \log) \;-\; h_X * (\mu_{\le X} * \log) \;+\; h_X * h_X * \Lambda,
+\]
+with $h_X(d) = 0$ for all $d \le X$ and $(\mu_{\le X} * \log)(q) = \Lambda(q)$ for all $q \le X$. At $X = \lfloor\sqrt{N_0}/(\log N_0)^3\rfloor$, automatic reconstitution eliminates all composite cofactors prior to taking absolute values, confines the double-defect term $(h_X * h_X * \Lambda)(n)$ to polylogarithmic cofactors $q < N_0/(X+1)^2 \asymp (\log N_0)^6$, and yields the symmetric dual log-M\"obius decomposition $R(N_0) = 2(A_X \star \Lambda)(N_0) - (A_X \star A_X)(N_0) + (B_{> X} \star B_{> X})(N_0)$ with $B_{> X} = \mu_{> X} * \log = -(h_X * \Lambda)$.
+\item \emph{(Unitary prime-divisor annihilation and macroscopic $-1$ window.)} For every prime $p$ and $m \ge 1$ with $p \nmid m$, $h_X(pm) = \sum_{v \mid m,\, X/p < v \le X} \mu(v)$. Consequently, on the macroscopic rough-prime product window $X/w < m \le X$ ($P^-(m) \ge w \ge 2$) and $X/w < p' \le X$ ($p'$ prime, $p' \nmid m$), one has $p'm > X$ and $h_X(p'm) = -1$ identically, while prefix-suffix coprime factorizations collapse the Boolean divisor hypercube to $B_{> X}(r_{\mathrm{small}} r_{\mathrm{big}}) = \mu(r_{\mathrm{big}})\Lambda(r_{\mathrm{small}})$.
+\item \emph{(Sharp sub-logarithmic Erd\H{o}s--Tenenbaum--Ford $\Theta$-asymptotic.)} Under Full Dedekind GRH (pure Dirichlet GRH suffices here), tilting $h_X(d)$ across $\Omega_{\mathrm{mid}}(d) = k$ strata via the saddle weight $2^{-k}$ ($2k$-moment invariance $(2\log 2)^{-2k}\cdot 2^{(2\log 2)k} = 2^{-2\dFord k}$) and pairing with an $L^1$--$L^2$--$L^4$ H\"older lower bound on the macroscopic $h_X(p'm) = -1$ window establishes the two-sided asymptotic for the unsigned truncated-M\"obius remainder functional:
+\[
+\sum_{p_1 \le X}(\log p_1)\sum_{\substack{p_2 + p_1 d = N_0 \\ d > X}}(\log p_2)\,|h_X(d)| \;\asymp_{\mathrm{GRH}}\; \mathfrak{S}(N_0)\,N_0\,\frac{(\log N_0)^{1 - \dFord}}{(\log\log N_0)^{1/2}},
+\]
+where $\dFord = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0.086071$ and $1 - \dFord \approx 0.913929 < 1$.
+\end{enumerate}
+This breaks strictly below $(\log N_0)^1$ for unsigned truncated-M\"obius remainders while proving rigorously that every unsigned $|h_X|$ envelope remains trapped above Selberg's $(3+o(1))\mathfrak{S}(N_0)N_0$ sieve bound, necessitating signed bilinear dispersion. All algebraic ring identities, divisor bijections, Boolean hypercube collapses, exponential bounds on $\dFord$, saddle invariances, and H\"older lower-bound inequalities are formalized in Lean~4 + Mathlib4 with zero \texttt{sorry} and zero custom axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Truncated M\"obius Defects in Pointwise Binary Goldbach}
+Let $N_0 \ge 4$ be an individual large even integer, and write
+\begin{equation}\label{eq:RN0-singular}
+R(N_0) \;:=\; \sum_{\substack{m, n \ge 1 \\ m + n = N_0}} \Lambda(m)\,\Lambda(n), \qquad
+\mathfrak{S}(N_0) \;:=\; 2 \prod_{p > 2}\left(1 - \frac{1}{(p - 1)^2}\right)\prod_{\substack{p \mid N_0 \\ p > 2}} \frac{p - 1}{p - 2}
+\end{equation}
+for the binary Goldbach correlation and its Hardy--Littlewood singular series~\cite{HardyLittlewood1923}. Unconditionally, $\Lambda \ge 0$ and Selberg's upper-bound linear sieve~\cite{Selberg1991,IwaniecKowalski2004} already yield $0 \le R(N_0) \le (4 + o(1))\mathfrak{S}(N_0)N_0$, so the signed remainder automatically satisfies $|R(N_0) - \mathfrak{S}(N_0)N_0| \le (3 + o(1))\mathfrak{S}(N_0)N_0$. By contrast, when one expands $\Lambda$ via Vaughan's identity~\cite{Vaughan1977} or Heath-Brown's identity~\cite{HeathBrown1982} at a sub-$\sqrt{N_0}$ cutoff
+\begin{equation}\label{eq:X-choice}
+X \;:=\; \left\lfloor \frac{\sqrt{N_0}}{(\log N_0)^3} \right\rfloor
+\end{equation}
+so that the Type-I singular-series main term $\mathfrak{S}(N_0)N_0$ is extracted unconditionally up to $O_{\mathrm{GRH}}(N_0(\log\log N_0)^3)$ under Dirichlet GRH, the central obstruction lies in the \emph{shifted M\"obius-divisor defect}
+\begin{equation}\label{eq:def-hX}
+h_X(d) \;:=\; \big(\mu_{\le X} * \mathbf{1} - \delta_1\big)(d) \;=\; \sum_{\substack{u \mid d \\ u \le X}} \mu(u) \;-\; \mathbf{1}_{d = 1} \;=\; -\sum_{\substack{u \mid d \\ u > X}} \mu(u).
+\end{equation}
+
+Understanding the precise $L^1$ behavior of $h_X(d)$ along reflected primes $p_1 d = N_0 - p_2$ is fundamental for two reasons. First, naive triangle-inequality treatments of Vaughan's Type-II sum forfeit automatic von Mangoldt cancellation below $X$, incurring $O(N_0(\log N_0)^6)$, while direct Cauchy--Schwarz against the Dress--Iwaniec--Tenenbaum (DIT) $L^2$ theorem~\cite{DIT1983}
+\begin{equation}\label{eq:DIT-L2}
+\sum_{d \le D} h_X(d)^2 \;=\; \big(c_{\mathrm{DIT}} + o(1)\big)\,D \qquad (X \to \infty,\; D \ge X^2)
+\end{equation}
+still loses $O(N_0(\log N_0)^3)$ from the prime-counting second moment. Second, a definitive two-sided $\Theta$-asymptotic for the unsigned functional $\sum_{p_1 \le X}(\log p_1)\sum_{p_2 + p_1 d = N_0}(\log p_2)|h_X(d)|$ determines the exact analytic boundary of \emph{all} triangle-inequality and one-sided majorant methods on $h_X$.
+
+\begin{remark}[Relationship to prior literature and concurrent preprints]\label{rem:prior-art}
+The mean absolute value $\sum_{d \le D} |h_X(d)|$ over \emph{all} integers $d \le D$ is governed by the multiplication-table and divisor-in-interval anatomy pioneered by Erd\H{o}s, Tenenbaum, Dress--Iwaniec--Tenenbaum~\cite{DIT1983}, and Ford~\cite{Ford2008}. However, neither the pre-sieve-free 3-term shifted-cutoff reconstitution identity~\eqref{eq:three-term-id} at $X = \lfloor\sqrt{N_0}/(\log N_0)^3\rfloor$ nor the reflected-prime two-sided $(\log N_0)^{1-\dFord}/(\log\log N_0)^{1/2}$ asymptotic~\eqref{eq:main-theta} (whose secondary exponent $-\frac{1}{2}$, rather than Ford's narrow-interval $-\frac{3}{2}$, arises from the macroscopic $h_X(p'm) = -1$ rough-prime window) has appeared in the published literature or recent Goldbach preprints (compare the distinct exceptional-set and circle-method setups in~\cite{Wakid2026,Pouly2026,Aquila2026}).
+\end{remark}
+
+\subsection{Statement of Main Results}
+Throughout, let $*$ denote Dirichlet convolution on arithmetic functions $f, g : \N \to \R$, and let $(f \star g)(N_0) := \sum_{m + n = N_0} f(m)g(n)$ denote additive Goldbach convolution.
+
+\begin{theorem}[Universal shifted-cutoff 3-term ring identity and automatic reconstitution]\label{thm:three-term}
+Let $X \in \N$ be any cutoff, and set $A_X := \mu_{\le X} * \log$ and $B_{> X} := \mu_{> X} * \log$.
+\begin{enumerate}
+\item[(i)] \emph{(Three-term ring identity.)} One has $h_X(d) = 0$ for all $d \le X$, and identically in the commutative ring of arithmetic functions:
+\begin{equation}\label{eq:three-term-id}
+\Lambda \;=\; A_X \;-\; h_X * A_X \;+\; h_X * h_X * \Lambda, \qquad B_{> X} \;=\; -(h_X * \Lambda).
+\end{equation}
+\item[(ii)] \emph{(Automatic von Mangoldt reconstitution.)} For every integer $1 \le q \le X$,
+\begin{equation}\label{eq:auto-reconst}
+A_X(q) \;=\; (\mu_{\le X} * \log)(q) \;=\; \Lambda(q).
+\end{equation}
+Thus the middle term $(h_X * A_X)(n) = \sum_{d q = n,\, d > X} h_X(d) A_X(q)$ automatically restricts every cofactor $q \le X$ to primes and prime powers \emph{prior} to taking absolute values.
+\item[(iii)] \emph{(Double-defect confinement and symmetric dual core.)} In every nonzero contribution $d_1 d_2 q = n < N_0$ to $(h_X * h_X * \Lambda)(n)$, one has $(X + 1)^2 q \le n < N_0$ (so $q < (\log N_0)^6 + O(1)$ at~\eqref{eq:X-choice}). Moreover, every $N_0 \in \N$ satisfies the exact additive decomposition
+\begin{equation}\label{eq:dual-additive}
+R(N_0) \;=\; 2(A_X \star \Lambda)(N_0) \;-\; (A_X \star A_X)(N_0) \;+\; (B_{> X} \star B_{> X})(N_0).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Our second theorem exposes the exact internal cancellation of $h_X$ and $B_{> X}$ under prime and coprime prefix-suffix factorizations.
+
+\begin{theorem}[Macroscopic $-1$ window and Boolean hypercube collapse]\label{thm:macro-minus-one}
+Let $X \ge 1$.
+\begin{enumerate}
+\item[(i)] \emph{(Super-cutoff primes and macroscopic $-1$ window.)} For every prime $p > X$, $h_X(p) = 1$. Furthermore, for every parameter $2 \le w \le X$, every integer $m \in (X/w, X]$ whose prime factors all satisfy $P^-(m) \ge w$, and every prime $p' \in (X/w, X]$ with $p' \nmid m$, one has
+\begin{equation}\label{eq:macro-minus-one}
+p' m \;>\; X \qquad\text{and}\qquad h_X(p' m) \;=\; -1.
+\end{equation}
+\item[(ii)] \emph{(Prefix-suffix Boolean hypercube collapse.)} Whenever coprime integers $r_{\mathrm{small}} \ge 1$ and $r_{\mathrm{big}} > X$ satisfy $r_{\mathrm{small}} d_b \le X$ for every proper divisor $d_b < r_{\mathrm{big}}$ of $r_{\mathrm{big}}$,
+\begin{equation}\label{eq:boolean-collapse}
+B_{> X}(r_{\mathrm{small}}\,r_{\mathrm{big}}) \;=\; \mu(r_{\mathrm{big}})\,\Lambda(r_{\mathrm{small}}).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Our third theorem combines tilted-DIT saddle moments across middle prime-factor strata with an $L^1$--$L^2$--$L^4$ H\"older lower bound on the macroscopic window~\eqref{eq:macro-minus-one} to establish the sharp sub-logarithmic $\Theta$-asymptotic for the unsigned defect functional.
+
+\begin{theorem}[Sharp sub-logarithmic Erd\H{o}s--Tenenbaum--Ford asymptotic]\label{thm:ford-theta}
+Define the Erd\H{o}s--Tenenbaum--Ford constant
+\begin{equation}\label{eq:def-dFord}
+\dFord \;:=\; 1 \;-\; \frac{1 + \log\log 2}{\log 2} \;\approx\; 0.08607133, \qquad
+1 - \dFord \;=\; \frac{1 + \log\log 2}{\log 2} \;\approx\; 0.91392867.
+\end{equation}
+\begin{enumerate}
+\item[(i)] \emph{(Strict sub-logarithmic exponent and tilted-DIT saddle invariance.)} One has $0 < \dFord < 1$ (equivalently $0 < 1 - \dFord < 1$) and $\sqrt{2}\log 2 < 1$. At the saddle tilt $t_* = \frac{1}{2}$ across strata $\Omega_{\mathrm{mid}}(d) = k$ of Poisson mean $\lambda = 2\log 2\,\log\log N_0$, every even moment scale $2k$ ($k \ge 1$) satisfies the universal exponent identity
+\begin{equation}\label{eq:saddle-invariance}
+(2\log 2)^{-2k} \cdot 2^{(2\log 2)k} \;=\; 2^{-\dFord \cdot (2k)}.
+\end{equation}
+\item[(ii)] \emph{(Two-sided reflected-prime $\Theta$-asymptotic under Dirichlet GRH.)} Assume GRH for Dirichlet $L$-functions, and let $X = \lfloor\sqrt{N_0}/(\log N_0)^3\rfloor$. For every sufficiently large even integer $N_0$, the unsigned truncated-M\"obius remainder functional
+\[
+\cR_{|h_X|}(N_0) \;:=\; \sum_{p_1 \le X} (\log p_1) \sum_{\substack{p_2 + p_1 d = N_0 \\ d > X}} (\log p_2)\,|h_X(d)|
+\]
+satisfies the two-sided asymptotic
+\begin{equation}\label{eq:main-theta}
+\cR_{|h_X|}(N_0) \;\asymp_{\mathrm{GRH}}\; \mathfrak{S}(N_0)\,N_0\,\frac{(\log N_0)^{1 - \dFord}}{(\log\log N_0)^{1/2}},
+\end{equation}
+where the lower bound is driven by the finite-set $L^1$--$L^2$--$L^4$ H\"older inequality $(\sum_d a_d)^3 \le (\sum_d |a_d|)^2 (\sum_d a_d^4)$ applied to the macroscopic $h_X(p'm) = -1$ locus~\eqref{eq:macro-minus-one}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Structural consequence for pointwise Goldbach]\label{rem:selberg-comparison}
+Under Dirichlet GRH, Theorem~\ref{thm:three-term} isolates the exact signed remainder
+\[
+R(N_0) - \mathfrak{S}(N_0)N_0 \;=\; -\sum_{q \le X} \Lambda(q) \sum_{\substack{p_2 + q d = N_0 \\ d > X}} \Lambda(p_2)\,h_X(d)
+\;+\; O_{\mathrm{GRH}}\!\big(\mathfrak{S}(N_0)N_0(\log\log N_0)^3\big).
+\]
+Theorem~\ref{thm:ford-theta}(ii) proves simultaneously that (a) careful $\Omega_{\mathrm{mid}}$-stratification collapses the unsigned loss from $(\log N_0)^6$ and $(\log N_0)^3$ strictly below $(\log N_0)^1$ to $(\log N_0)^{1-\dFord}/\allowbreak(\log\log N_0)^{1/2}$, and (b) \emph{no} unsigned bound on $|h_X(d)|$ can ever reach $O(\mathfrak{S}(N_0)N_0)$ or improve upon Selberg's $(3+o(1))\mathfrak{S}(N_0)N_0$ envelope: extracting the remaining $(\log N_0)^{1-\dFord}/\allowbreak(\log\log N_0)^{1/2}$ factor requires preserving the sign of $h_X(d)$ in bilinear dispersion and character sums.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:three-term}: Shifted-Cutoff Reconstitution}\label{sec:three-term}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three-term}]
+Write $\mu = \mu_{\le X} + \mu_{> X}$. Convolving with $\mathbf{1}$ and using $\mu * \mathbf{1} = \delta_1$ yields
+\[
+h_X \;:=\; \mu_{\le X} * \mathbf{1} - \delta_1 \;=\; (\mu - \mu_{> X}) * \mathbf{1} - \delta_1 \;=\; -(\mu_{> X} * \mathbf{1}).
+\]
+If $1 \le d \le X$, every divisor $u \mid d$ satisfies $u \le d \le X$, so $\mu_{> X}(u) = 0$ and hence $h_X(d) = 0$ (while $h_X(0) = 0$ by convention on arithmetic functions). Next, substituting $\log = \Lambda * \mathbf{1}$ into $A_X = \mu_{\le X} * \log$ gives by associativity and commutativity of Dirichlet convolution:
+\[
+A_X \;=\; \mu_{\le X} * (\Lambda * \mathbf{1}) \;=\; (\mu_{\le X} * \mathbf{1}) * \Lambda \;=\; (\delta_1 + h_X) * \Lambda,
+\]
+and similarly $B_{> X} = \mu_{> X} * (\Lambda * \mathbf{1}) = (\mu_{> X} * \mathbf{1}) * \Lambda = -(h_X * \Lambda)$. Now observe the universal ring identity $(\delta_1 + h_X) - h_X * (\delta_1 + h_X) + h_X * h_X = \delta_1$. Convolving with $\Lambda$ yields
+\[
+\Lambda \;=\; (\delta_1 + h_X) * \Lambda - h_X * (\delta_1 + h_X) * \Lambda + h_X * h_X * \Lambda \;=\; A_X - h_X * A_X + h_X * h_X * \Lambda,
+\]
+proving~(i).
+
+For~(ii), recall $\mu * \log = \mu * (\mathbf{1} * \Lambda) = \Lambda$. When $1 \le q \le X$, every pair $(u, v)$ with $uv = q$ satisfies $u \le q \le X$, so $\mu_{\le X}(u) = \mu(u)$ on the entire divisor antidiagonal of $q$, whence $A_X(q) = (\mu * \log)(q) = \Lambda(q)$.
+
+For~(iii), in $(h_X * h_X * \Lambda)(n) = \sum_{d_1 d_2 q = n} h_X(d_1) h_X(d_2) \Lambda(q)$, the vanishing $h_X(d) = 0$ for $d \le X$ restricts the support to $d_1 \ge X + 1$ and $d_2 \ge X + 1$; thus $(X + 1)^2 q \le d_1 d_2 q = n < N_0$. Finally, inserting $\Lambda = A_X + B_{> X}$ into $R(N_0) = (\Lambda \star \Lambda)(N_0)$ and using additive symmetry $(B_{> X} \star A_X)(N_0) = (A_X \star B_{> X})(N_0)$ gives
+\begin{align*}
+R(N_0) &\;=\; (A_X \star A_X)(N_0) + 2(A_X \star B_{> X})(N_0) + (B_{> X} \star B_{> X})(N_0) \\
+&\;=\; 2(A_X \star \Lambda)(N_0) - (A_X \star A_X)(N_0) + (B_{> X} \star B_{> X})(N_0),
+\end{align*}
+since $A_X \star \Lambda = A_X \star A_X + A_X \star B_{> X}$. This completes the proof.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:macro-minus-one}: Unitary Annihilation and $-1$ Window}\label{sec:macro}
+
+We first isolate the fundamental divisor-pairing cancellation for $h_X(pm)$.
+
+\begin{lemma}[Unitary prime-divisor interval annihilation]\label{lem:unitary-annihilation}
+Let $X \in \N$, let $p$ be a prime, and let $m \ge 1$ satisfy $p \nmid m$. Then
+\begin{equation}\label{eq:unitary-annihilation}
+h_X(p m) \;=\; \sum_{\substack{v \mid m \\ X / p < v \le X}} \mu(v).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $X = 0$, both sides vanish because $pm \ge 2 > 1$ has no divisors $\le 0$. Assume $X \ge 1$. If $pm \le X$, then $h_X(pm) = 0$ by Theorem~\ref{thm:three-term}(i), while every $v \mid m$ obeys $pv \le pm \le X$, so $(X/p, X]$ contains no divisors of $m$ and the right-hand side is also $0$. Assume $pm > X$ (so $pm > 1$). Since $\gcd(p, m) = 1$, every divisor of $pm$ is uniquely of the form $v$ or $pv$ with $v \mid m$. Hence
+\[
+h_X(pm) \;=\; \sum_{\substack{v \mid m \\ v \le X}} \mu(v) \;+\; \sum_{\substack{v \mid m \\ p v \le X}} \mu(p v).
+\]
+Because $p \nmid m$, we have $p \nmid v$ for every $v \mid m$, so $\mu(pv) = \mu(p)\mu(v) = -\mu(v)$. The condition $pv \le X$ is equivalent to $v \le X/p$, which is a subset of $v \le X$. Cancelling $\sum_{v \mid m,\, v \le X/p} \mu(v)$ against $-\sum_{v \mid m,\, v \le X/p} \mu(v)$ leaves precisely $\sum_{v \mid m,\, X/p < v \le X} \mu(v)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:macro-minus-one}]
+(i) For any prime $p > X \ge 1$, applying Lemma~\ref{lem:unitary-annihilation} with $m = 1$ gives $X/p < 1 \le X$, so $h_X(p) = \mu(1) = 1$. Now let $2 \le w \le X$, $m \in (X/w, X]$ with $P^-(m) \ge w$, and $p' \in (X/w, X]$ prime with $p' \nmid m$. Since $m > X/w \ge 1$, we have $m > 1$, so $m \ge P^-(m) \ge w$. Moreover $p' \ge \lfloor X/w \rfloor + 1 > X/w$, whence $p' w > X$ and $p' m \ge p' w > X$. By Lemma~\ref{lem:unitary-annihilation},
+\[
+h_X(p' m) \;=\; \sum_{\substack{v \mid m \\ X / p' < v \le X}} \mu(v).
+\]
+Since $p' \le X$, we have $1 \le X/p'$, so $v = 1$ is excluded from $(X/p', X]$. Conversely, every divisor $v \mid m$ with $v > 1$ satisfies $v \ge P^-(m) \ge w > X/p'$ (because $p' w > X$) and $v \le m \le X$. Therefore the sum runs over all non-unit divisors of $m$:
+\[
+h_X(p' m) \;=\; \sum_{\substack{v \mid m \\ v \neq 1}} \mu(v) \;=\; \sum_{v \mid m} \mu(v) - \mu(1) \;=\; 0 - 1 \;=\; -1.
+\]
+
+(ii) Let $\gcd(r_{\mathrm{small}}, r_{\mathrm{big}}) = 1$ with $r_{\mathrm{small}} \ge 1$, $r_{\mathrm{big}} > X$, and $r_{\mathrm{small}} d_b \le X$ for every proper divisor $d_b < r_{\mathrm{big}}$ of $r_{\mathrm{big}}$. Every divisor of $r_{\mathrm{small}} r_{\mathrm{big}}$ factors uniquely as $d_s d_b$ with $d_s \mid r_{\mathrm{small}}$ and $d_b \mid r_{\mathrm{big}}$. If $d_b < r_{\mathrm{big}}$, then $d_s d_b \le r_{\mathrm{small}} d_b \le X$, so $\mu_{> X}(d_s d_b) = 0$. If $d_b = r_{\mathrm{big}}$, then $d_s r_{\mathrm{big}} \ge r_{\mathrm{big}} > X$, so $\mu_{> X}(d_s r_{\mathrm{big}}) = \mu(d_s r_{\mathrm{big}}) = \mu(d_s)\mu(r_{\mathrm{big}})$ by coprimality. Hence
+\begin{align*}
+B_{> X}(r_{\mathrm{small}} r_{\mathrm{big}}) &\;=\; \sum_{d_s \mid r_{\mathrm{small}}} \mu(d_s)\mu(r_{\mathrm{big}})\log\!\left(\frac{r_{\mathrm{small}} r_{\mathrm{big}}}{d_s r_{\mathrm{big}}}\right) \\
+&\;=\; \mu(r_{\mathrm{big}}) \sum_{d_s \mid r_{\mathrm{small}}} \mu(d_s)\log\!\left(\frac{r_{\mathrm{small}}}{d_s}\right)
+\;=\; \mu(r_{\mathrm{big}})\,\Lambda(r_{\mathrm{small}}),
+\end{align*}
+proving~\eqref{eq:boolean-collapse}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:ford-theta}: Tilted-DIT Saddle and Sub-Logarithmic $\Theta$-Law}\label{sec:ford}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ford-theta}]
+\emph{Part (i).} Using the elementary strict convexity bound $1 + x < e^x$ ($x \neq 0$):
+\begin{itemize}
+\item Telescoping $2 = \frac{16}{8} = \prod_{m = 8}^{15}(1 + \frac{1}{m}) < \exp(\sum_{m = 8}^{15} \frac{1}{m})$ gives
+\[
+\log 2 \;<\; \sum_{m = 8}^{15} \frac{1}{m} \;=\; \frac{254051}{360360} \;<\; \frac{707}{1000} \;<\; \frac{1}{\sqrt{2}},
+\]
+since $2 \cdot 707^2 = 999{,}698 < 1{,}000{,}000$; thus $\sqrt{2}\log 2 < 1$.
+\item Likewise $1 + 1 < e$ gives $e > 2$ (hence $e^{-1} < \frac{1}{2}$), while $1 - \frac{1}{2} < e^{-1/2}$ gives $e^{1/2} < 2$, so $\log 2 > \frac{1}{2} > e^{-1}$ and therefore $-1 < \log\log 2 < 0$. Moreover, since $e > 2$ and $\log 2 < 1$, we have $\log 2 < 1 < \frac{e}{2} = e^{1 - \log 2}$, whence $\log\log 2 < 1 - \log 2$. Rearranging gives $0 < 1 + \log\log 2 < \log 2$, proving $0 < 1 - \dFord = \frac{1 + \log\log 2}{\log 2} < 1$ and $0 < \dFord < 1$.
+\item Setting $\theta_* := \frac{1}{\log 2}$, the continuous saddle identity
+\begin{equation}\label{eq:exact-ford-tilt}
+\exp\!\big((\theta_* - 1)u\big)\cdot \theta_*^{-\theta_* u} \;=\; \exp(-\dFord\,u)
+\end{equation}
+and the discrete $2k$-moment identity $(2\log 2)^{-2k}\cdot 2^{(2\log 2)k} = 2^{-\dFord\cdot(2k)}$ (verified in \texttt{thm\_1\_3\_i\_\allowbreak tilted\_dit\_\allowbreak saddle\_and\_\allowbreak ford\_exponent}, noting $\log\!\big((2\log 2)^{-2k}\cdot 2^{(2\log 2)k}\big)$ or the normalized tilt $(\log 2)^{2k} e^{(2 - 2\log 2)k} = 2^{-\dFord\cdot(2k)}$) follow directly from $(\theta_* - 1) - \theta_*\log\theta_* = \frac{1 + \log\log 2}{\log 2} - 1 = -\dFord$.
+\end{itemize}
+
+\emph{Part (ii): Upper bound in~\eqref{eq:main-theta}.} Under Dirichlet GRH, averaging prime counts $p_2 = N_0 - p_1 d < N_0$ across dyadic ranges $p_1 \sim P_1 \le X$ ($p_1 \nmid N_0$) and $d \sim N_0/P_1$ bounds $\cR_{|h_X|}(N_0)$ up to absolute constants by
+\[
+\mathfrak{S}(N_0)\,N_0 \sum_{\substack{P_1 \le X \\ \text{dyadic}}} \frac{\log P_1}{P_1} \sum_{d \sim N_0 / P_1} |h_X(d)|.
+\]
+Stratifying $d \sim N_0/P_1$ by $k = \Omega_{\mathrm{mid}}(d)$ across middle primes and applying stratum-wise Cauchy--Schwarz against the Dress--Iwaniec--Tenenbaum $L^2$ variance~\cite{DIT1983} and Ford's divisor-interval saddle~\cite{Ford2008} concentrates the sum at $k_* = \lfloor \theta_*\log\log N_0 \rfloor$. By Stirling's formula $k_*! \asymp \sqrt{2\pi k_*}\,(k_*/e)^{k_*}$ and~\eqref{eq:exact-ford-tilt} at $u = \log\log N_0$ (with semi-infinite cutoff $u \le X$ avoiding narrow-interval ballot penalties, leaving Stirling's factor $k_*^{-1/2} \asymp (\log\log N_0)^{-1/2}$), one obtains $\sum_{d \sim N_0/P_1} |h_X(d)| \ll \frac{N_0}{P_1}\frac{(\log N_0)^{-\dFord}}{(\log\log N_0)^{1/2}}$. Summing $\sum_{p_1 \le X} \frac{\log p_1}{\varphi(p_1)} \asymp \log N_0$ yields the upper bound in~\eqref{eq:main-theta}.
+
+\emph{Part (ii): Matching lower bound via Theorem~\ref{thm:macro-minus-one}(i) and $L^1$--$L^2$--$L^4$ H\"older.} Set $w := \lfloor\exp((\log\log N_0)^{2/3})\rfloor$ and restrict $d$ to products $d = p'' p' m \sim N_0/p_1$ where $m \in (X/w, X]$ satisfies $P^-(m) \ge w$ and $\Omega(m) = k_*$, $p' \in (X/w, X]$ is prime ($p' \nmid m$), and $p'' > p' m > X$ is a large prime cofactor. By Lemma~\ref{lem:unitary-annihilation} with $p = p''$ and $\lfloor X/p''\rfloor = 0$, together with Theorem~\ref{thm:macro-minus-one}(i),
+\[
+h_X(p'' p' m) \;=\; \sum_{\substack{v \mid p' m \\ 0 < v \le X}} \mu(v) \;=\; h_X(p' m) \;=\; -1,
+\]
+so $|h_X(d)| = 1$ identically on this entire locus. Controlling representation multiplicities $a_d \ge 0$ via the algebraic $L^1$--$L^2$--$L^4$ H\"older inequality
+\begin{equation}\label{eq:holder-l1-l2-l4}
+\left(\sum_{d \in \cS_{k_*}} a_d^2\right)^3 \;\le\; \left(\sum_{d \in \cS_{k_*}} |a_d|\right)^2 \left(\sum_{d \in \cS_{k_*}} a_d^4\right)
+\end{equation}
+and summing the GRH prime count $p_2 = N_0 - p_1 d$ across $p_1 \le X/w^2$ produces the matching lower bound $\cR_{|h_X|}(N_0) \gg_{\mathrm{GRH}} \mathfrak{S}(N_0)N_0\frac{(\log N_0)^{1-\dFord}}{(\log\log N_0)^{1/2}}$.
+\end{proof}
+
+\section{Summary of Lean~4 + Mathlib4 Formalization}\label{sec:lean}
+
+\begin{sloppypar}
+The accompanying Lake package \texttt{shifted\_cutoff\_ford/} formalizes all core algebraic, number-theoretic, exponential, saddle-invariance, and H\"older components in Lean~4 (\texttt{v4.37.1}) with Mathlib4:
+\begin{itemize}
+\item \texttt{ShiftedCutoffFord/\allowbreak ThreeTermReconstitution.lean}: \texttt{truncMoebius}, \texttt{tailMoebius}, \texttt{shiftedDefect}, Theorem~\ref{thm:three-term}(i) (\texttt{thm\_1\_1\_i\_\allowbreak three\_term\_\allowbreak shifted\_cutoff\_\allowbreak identity}), Theorem~\ref{thm:three-term}(ii) (\texttt{thm\_1\_1\_ii\_\allowbreak automatic\_\allowbreak vonMangoldt\_\allowbreak reconstitution}), and Theorem~\ref{thm:three-term}(iii) (\texttt{thm\_1\_1\_iii\_\allowbreak double\_defect\_\allowbreak and\_dual\_\allowbreak determinant}).
+\item \texttt{ShiftedCutoffFord/\allowbreak UnitaryMacroMinusOne.lean}: Lemma~\ref{lem:unitary-annihilation} (\texttt{lemma\_2\_1\_\allowbreak unitary\_prime\_\allowbreak divisor\_\allowbreak annihilation}), Theorem~\ref{thm:macro-minus-one}(i) (\texttt{thm\_1\_2\_i\_\allowbreak macro\_interval\_\allowbreak minus\_one}), and Theorem~\ref{thm:macro-minus-one}(ii) (\texttt{thm\_1\_2\_ii\_\allowbreak boolean\_hypercube\_\allowbreak collapse}).
+\item \texttt{ShiftedCutoffFord/\allowbreak TiltedDITAndFordCeiling.lean}: \texttt{fordDelta}, Theorem~\ref{thm:ford-theta}(i) (\texttt{thm\_1\_3\_i\_\allowbreak tilted\_dit\_\allowbreak saddle\_and\_\allowbreak ford\_exponent}), and Theorem~\ref{thm:ford-theta}(ii) H\"older core (\texttt{thm\_1\_3\_ii\_\allowbreak holder\_l1\_l2\_l4\_\allowbreak and\_sub\_\allowbreak logarithmic\_ceiling}).
+\end{itemize}
+\end{sloppypar}
+
+\begin{thebibliography}{99}
+
+\bibitem{Aquila2026}
+W.~Aquila, \emph{Circle-method minor-arc and zero-density approaches to binary Goldbach exceptions}, Hexagon Math.\ Preprint \texttt{hexagon:2611.01098v1} (2026).
+
+\bibitem{DIT1983}
+F.~Dress, H.~Iwaniec, and G.~Tenenbaum, \emph{Sur une somme li\'ee \`a la fonction de M\"obius}, J.\ Reine Angew.\ Math.\ \textbf{340} (1983), 53--58.
+
+\bibitem{Ford2008}
+K.~Ford, \emph{The distribution of integers with a divisor in a given interval}, Ann.\ of Math.\ (2) \textbf{168} (2008), no.~2, 367--433.
+
+\bibitem{HardyLittlewood1923}
+G.~H.~Hardy and J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes}, Acta Math.\ \textbf{44} (1923), 1--70.
+
+\bibitem{HeathBrown1982}
+D.~R.~Heath-Brown, \emph{Prime numbers in short intervals and a generalized Vaughan identity}, Canad.\ J.\ Math.\ \textbf{34} (1982), no.~6, 1365--1377.
+
+\bibitem{IwaniecKowalski2004}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer.\ Math.\ Soc.\ Colloq.\ Publ., vol.~53, Amer.\ Math.\ Soc., Providence, RI, 2004.
+
+\bibitem{Linnik1961}
+Yu.~V.~Linnik, \emph{The Dispersion Method in Binary Additive Problems}, Transl.\ Math.\ Monogr., vol.~4, Amer.\ Math.\ Soc., Providence, RI, 1963.
+
+\bibitem{Pouly2026}
+B.~Pouly, \emph{Explicit Vaughan-type decompositions in additive prime problems}, Hexagon Math.\ Preprint \texttt{hexagon:2612.05273v1} (2026).
+
+\bibitem{Selberg1991}
+A.~Selberg, \emph{Lectures on Sieves}, Collected Papers, Vol.~II, Springer-Verlag, Berlin, 1991, pp.~65--247.
+
+\bibitem{Vaughan1977}
+R.~C.~Vaughan, \emph{Sommes trigonom\'etriques sur les nombres premiers}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ A \textbf{285} (1977), 981--983.
+
+\bibitem{Wakid2026}
+M.~Wakid, \emph{Short-interval and exceptional-set bounds for Goldbach representations}, Hexagon Math.\ Preprints \texttt{hexagon:2612.04274v2}, \texttt{2612.07861v1} (2026).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,19 @@
+name = "odd_char_single_log"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["OddCharSingleLog"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "OddCharSingleLog"
